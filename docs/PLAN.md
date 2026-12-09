@@ -29,8 +29,8 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 
 ## Fase 2 — Maquetación con contenido de ejemplo _(prioridad actual del cliente)_
 
-- [ ] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
-- [ ] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset; comparar Figtree y Nunito Sans contra Avenir; logo SVG con texto en trazos (Avenir + Ortica); `tokens.css` + `global.css`
+- [x] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
+- [~] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset ✅; comparar Figtree y Nunito Sans contra Avenir ✅ (Figtree); `tokens.css` + `global.css` ✅; **falta:** logo SVG con texto en trazos (Avenir + Ortica) y el `OFL.txt` oficial de Ortica
 - [ ] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
 - [ ] 2.4 Portada `/` (con expiración, DESIGN.md §4.1) e `/inicio`; `Logo.astro` con placeholder
 - [ ] 2.5 Nav en acordeón (estados de DESIGN.md §4.3)

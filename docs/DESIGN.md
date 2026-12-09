@@ -11,10 +11,10 @@ Blanco, silencioso, tipográfico. Mucho aire, sin líneas, cajas ni sombras ni c
 
 ## 2. Tipografía
 
-| Rol               | Fuente                                                                                                         | Uso                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Serif (marca/nav) | **Ortica Light** (Collletttivo, OFL). Ortica Bold para los estados activos                                     | Logo "Tallar Taller", navegación, títulos, pie            |
-| Sans (lectura)    | **Avenir Book** → en desarrollo, **alternativa libre** (comparar Figtree / Nunito Sans) hasta decidir licencia | Textos largos, "Entrar", datos de contacto, año/ubicación |
+| Rol               | Fuente                                                                                        | Uso                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Serif (marca/nav) | **Ortica Light** (Collletttivo, OFL). Ortica Bold para los estados activos                    | Logo "Tallar Taller", navegación, títulos, pie            |
+| Sans (lectura)    | **Avenir Book** → en desarrollo, **Figtree** (OFL, variable, peso 330) hasta decidir licencia | Textos largos, "Entrar", datos de contacto, año/ubicación |
 
 Escala propuesta (1440 px; ajustar):
 

@@ -1,4 +1,4 @@
-# CONTENT-MODEL.md — Modelo de contenido (borrador)
+# CONTENT-MODEL.md — Modelo de contenido
 
 Fuente de verdad en código: `web/src/content/types.ts` (Fase 2). Los esquemas de Sanity (Fase 3) lo reflejan campo por campo. Si cambias uno, cambia el otro y este archivo.
 
@@ -32,7 +32,15 @@ Fuente de verdad en código: `web/src/content/types.ts` (Fase 2). Los esquemas d
 
 ## News (`news`)
 
-Igual que Project pero con `title: L<string>`, `date: string (ISO)`, `externalUrl?`, `relatedProject?` y sin `number`. Se ordena por fecha, la más nueva primero.
+Comparte con Project `slug`, `summary`, `body`, `credits`, `photos`, `drawings`, `cover`, `seoDescription?` y `location` (aquí opcional). En lugar de `number`, `name`, `years` y `type` tiene `title: L<string>`, `date: string (ISO, "2025-10-15")`, `externalUrl?` y `relatedProject?` (slug). Se ordena por fecha, la más nueva primero.
+
+## Texto enriquecido simple (`RichText`)
+
+Lista de párrafos; cada párrafo es una lista de fragmentos `{ text; italic?; href? }`. Es un subconjunto de Portable Text (Sanity), para que la Fase 4 solo tenga que convertir.
+
+## Imagen
+
+En la Fase 2, `GalleryImage.image` es una imagen local importada (`ImageMetadata` de Astro). Se revisa en la Fase 4.
 
 ## StudioPage (`studioPage`, único) — página Taller
 
