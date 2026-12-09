@@ -1,0 +1,19 @@
+# DECISIONS.md — Registro de decisiones
+
+Formato: fecha · decisión · por qué. Lo más nuevo, abajo. Si una decisión se revierte, se tacha y se agrega la nueva.
+
+| Fecha | Decisión | Por qué |
+|---|---|---|
+| 2026-12-09 | Sitio en **Astro** estático + TS estricto + CSS nativo (sin Tailwind) | Casi no manda JS, es muy rápido y sobra para un portafolio de imágenes; el CSS simple cuadra con un diseño mínimo. |
+| 2026-12-09 | Portal admin con **Sanity Studio** (plan gratuito) | Login, arrastrar y soltar, borradores; su CDN genera WebP/AVIF responsivos (lo que piden los criterios de exportación). Evita programar y mantener un admin propio. |
+| 2026-12-09 | Publicar = webhook de Sanity → rebuild en el hosting | El sitio sigue 100 % estático; los cambios salen en ~1–2 min. |
+| 2026-12-09 | Hosting en **Cloudflare Pages** | Gratis y permite uso comercial (el plan Hobby de Vercel no). |
+| 2026-12-09 | Dominio **tallartaller.com** en Cloudflare Registrar | Precio de costo; dominio y DNS en el mismo lugar. |
+| 2026-12-09 | Studio publicado con `sanity deploy` + redirección `/admin` | El admin no pesa en el sitio público. |
+| 2026-12-09 | **ES + EN** desde el inicio; ES en la raíz, EN en `/en/`; respaldo al español | Agregar idiomas después cuesta mucho más. |
+| 2026-12-09 | **Ortica** se usa (OFL). **Avenir**: los archivos locales (`.ttc` de macOS) no tienen licencia web → alternativa libre en desarrollo; decidir antes de lanzar | Evitar un problema de licencia sin frenar el trabajo. |
+| 2026-12-09 | **pnpm** (nunca npm) | Más seguro (dependencias estrictas, scripts de instalación bloqueados) y más eficiente. |
+| 2026-12-09 | Monorepo `web/` + `studio/` | Un solo repo y un solo pipeline de deploy. |
+| 2026-12-09 | Todas las cuentas (GitHub, Sanity, Cloudflare) a nombre del **usuario**; después da acceso al hermano | Avanzar sin depender de terceros. |
+| 2026-12-09 | Empezar con **contenido de ejemplo** (Metiche Lab) detrás de `web/src/content/index.ts` | El contenido real no está listo; cambiar a Sanity no tocará los componentes. |
+| 2026-12-09 | Ficha de proyecto con **dos paneles de scroll independiente**; clic en el texto → planos | Pedido del cliente. Interpretación (cambia el panel derecho, como en la pág. 5) por confirmar. |

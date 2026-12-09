@@ -1,0 +1,78 @@
+# PLAN.md — Hoja de ruta
+
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 0 → 1.**
+Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
+
+---
+
+## Fase 0 — Base de trabajo
+- [x] Repo git (`main`), `.gitignore`, `.editorconfig`, `package.json`, `pnpm-workspace.yaml`
+- [x] Referencias en `docs/referencias/` (maqueta, criterios de exportación, logo)
+- [x] `CLAUDE.md`, `README.md`, `docs/PLAN.md`, `docs/HANDOFF.md`, `docs/DECISIONS.md`
+- [x] `docs/DESIGN.md` (maqueta en texto) y `docs/CONTENT-MODEL.md` (borrador)
+- [x] Skills `/retomar` y `/handoff`, `.claude/settings.json`
+- [x] Primer commit local
+- [ ] **Usuario**: crear repo privado en su GitHub → Claude agrega `origin` y hace push
+
+## Fase 1 — Esqueleto del sitio (`web/`)
+- [ ] Crear Astro en `web/` con pnpm (plantilla mínima, TS `strictest`)
+- [ ] Endurecer pnpm en `pnpm-workspace.yaml` (p. ej. `minimumReleaseAge`; verificar nombres de opciones para pnpm 11) y revisar `approve-builds`
+- [ ] Prettier (+ plugin de Astro) y ESLint (+ plugin de Astro y TS)
+- [ ] Scripts `dev`, `build`, `check` (`astro check` + `eslint`) funcionando desde la raíz
+- [ ] Config i18n de Astro: `defaultLocale: 'es'`, `locales: ['es','en']`, ES sin prefijo
+- [ ] `.env.example` (vacío por ahora, documentado)
+- [ ] Estructura de carpetas `src/{styles,layouts,components,pages,i18n,content}`
+- [ ] Verificar: `pnpm check` y `pnpm build` pasan; página "hola" en `pnpm dev`
+
+## Fase 2 — Maquetación con contenido de ejemplo *(prioridad actual del cliente)*
+- [ ] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
+- [ ] 2.2 Fuentes `.woff2` (Ortica; comparar Figtree y Nunito Sans contra Avenir) + `tokens.css` + `global.css`
+- [ ] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
+- [ ] 2.4 Portada `/` e `/inicio`
+- [ ] 2.5 Nav en acordeón (estados de DESIGN.md §4.3)
+- [ ] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos (§4.4)
+- [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto, Índice (después de resolver la pregunta abierta)
+- [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
+- [ ] 2.9 Celular (DESIGN.md §5)
+- [ ] 2.10 Revisión contra la maqueta con el cliente; ajustar tokens
+
+## Fase 3 — Portal admin (`studio/`, Sanity)
+- [ ] Crear proyecto en Sanity con la cuenta del usuario; `pnpm create sanity` en `studio/`
+- [ ] Objetos: `localizedString`, `localizedText`, `galleryImage` (imagen, tipo foto/plano, pie, alt), `credit`
+- [ ] Documentos: `project`, `news`, `studioPage` (único), `siteSettings` (único), que reflejen `web/src/content/types.ts`
+- [ ] Menú en español (`structure.ts`), orden por número, vista previa
+- [ ] Validaciones según los criterios (dimensión mínima, peso, alt obligatorio)
+- [ ] Invitar al hermano como editor
+
+## Fase 4 — Conexión sitio ↔ Sanity
+- [ ] `lib/sanity/{client,queries,image}.ts`; `content/index.ts` lee de Sanity
+- [ ] Imágenes responsivas desde el CDN de Sanity (`srcset`, WebP/AVIF automático, lazy)
+- [ ] `getStaticPaths` para proyectos y noticias; respaldo al español
+- [ ] Retirar el mock o dejarlo solo para pruebas
+
+## Fase 5 — Deploy
+- [ ] Cloudflare Pages conectado a GitHub (build `pnpm build`, salida `web/dist`)
+- [ ] Variables de entorno en Cloudflare
+- [ ] Deploy hook + webhook de Sanity al publicar/borrar
+- [ ] `sanity deploy` (Studio) + redirección `/admin`
+- [ ] Prueba de punta a punta: publicar → rebuild → visible en ES/EN → borrar → desaparece
+
+## Fase 6 — Dominio
+- [ ] Comprar `tallartaller.com` (Cloudflare Registrar) con la cuenta del usuario
+- [ ] DNS + dominio personalizado en Pages + HTTPS + redirección `www`
+- [ ] (Opcional) Cloudflare Email Routing → Gmail
+
+## Fase 7 — Pulido y lanzamiento
+- [ ] SEO: meta, Open Graph, `sitemap`, `hreflang`, `robots.txt`
+- [ ] Favicon con el monograma "TT"
+- [ ] Auditoría de accesibilidad + Lighthouse ≥ 95 (escritorio y celular)
+- [ ] Cloudflare Web Analytics
+- [ ] Decisión final sobre Avenir (licencia web o alternativa)
+- [ ] Carga del contenido real
+- [ ] `docs/GUIA-ADMIN.md` + capacitación al hermano
+
+---
+
+## Pendientes sueltos
+- Respuestas a las preguntas abiertas de `docs/DESIGN.md` §8.
+- Pedir al cliente: archivo de Ortica, logo vectorial, fotos y planos de Metiche Lab.
