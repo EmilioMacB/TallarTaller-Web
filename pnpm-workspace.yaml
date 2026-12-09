@@ -1,3 +1,25 @@
 packages:
   - web
   - studio
+
+# --- Seguridad de la cadena de suministro (pnpm 11) ---
+# Varios valores ya vienen así por defecto; se dejan explícitos para documentarlos.
+
+# No instalar versiones publicadas hace menos de 1 día (en minutos).
+minimumReleaseAge: 1440
+# Fallar si un paquete pierde nivel de confianza (p. ej. deja de publicarse con provenance).
+trustPolicy: no-downgrade
+# Solo las dependencias directas pueden venir de git o de tarballs.
+blockExoticSubdeps: true
+# La instalación falla si una dependencia trae scripts de build sin revisar.
+strictDepBuilds: true
+
+# Scripts de build permitidos tras revisarlos (true = permitir, false = bloquear).
+# Agregar aquí solo después de revisar qué paquete lo pide y por qué.
+allowBuilds: {}
+
+# eslint-plugin-astro trae eslint-plugin-jsx-a11y (que aún no declara ESLint 10).
+# No usamos sus configs de a11y, así que el aviso es inofensivo.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'

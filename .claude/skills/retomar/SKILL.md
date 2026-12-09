@@ -2,7 +2,7 @@
 name: retomar
 description: Arranca una conversación nueva del proyecto Tallar Taller con el contexto justo (HANDOFF + fase actual del PLAN), sin releer todo el repo. Úsalo al inicio de cada conversación.
 disable-model-invocation: true
-argument-hint: "[objetivo opcional de la sesión]"
+argument-hint: '[objetivo opcional de la sesión]'
 ---
 
 # /retomar — retomar el trabajo con contexto mínimo
@@ -10,6 +10,7 @@ argument-hint: "[objetivo opcional de la sesión]"
 `CLAUDE.md` ya está cargado en el contexto; **no lo vuelvas a leer.**
 
 ## Pasos
+
 1. Lee `docs/HANDOFF.md` completo.
 2. En `docs/PLAN.md`, lee **solo** la línea "Fase actual" y la sección de esa fase (busca el encabezado con Grep y lee ese rango). No leas las demás fases.
 3. Verifica que el repo coincida con el handoff:

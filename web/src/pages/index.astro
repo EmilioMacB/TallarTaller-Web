@@ -1,0 +1,20 @@
+---
+// Página provisional de la Fase 1; en la Fase 2 se reemplaza por la portada.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/utils';
+
+const t = useTranslations('es');
+---
+
+<BaseLayout title="Tallar Taller">
+  <main>
+    <h1>Tallar Taller</h1>
+    <p>
+      {t('site.tagline')} · {t('site.location')}
+    </p>
+    <a href={getPath('splash', 'en')} hreflang="en">
+      EN
+    </a>
+  </main>
+</BaseLayout>

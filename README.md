@@ -7,10 +7,12 @@ Sitio del taller de arquitectura Tallar Taller (Guadalajara, Jalisco, México) y
 - **Hosting**: Cloudflare Pages · **Dominio**: tallartaller.com
 
 ## Requisitos
+
 - Node 24+
 - pnpm 11+ (usar siempre pnpm, nunca npm)
 
 ## Comandos
+
 ```bash
 pnpm install   # instalar dependencias
 pnpm dev       # servidor local del sitio
@@ -19,6 +21,7 @@ pnpm check     # tipos + lint
 ```
 
 ## Documentación
+
 - [docs/PLAN.md](docs/PLAN.md): hoja de ruta por fases
 - [docs/HANDOFF.md](docs/HANDOFF.md): estado actual y siguiente paso
 - [docs/DESIGN.md](docs/DESIGN.md): especificación visual (la maqueta en texto)

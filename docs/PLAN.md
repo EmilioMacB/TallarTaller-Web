@@ -1,11 +1,12 @@
 # PLAN.md — Hoja de ruta
 
-Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 0 → 1.**
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada).**
 Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
 
 ---
 
 ## Fase 0 — Base de trabajo
+
 - [x] Repo git (`main`), `.gitignore`, `.editorconfig`, `package.json`, `pnpm-workspace.yaml`
 - [x] Referencias en `docs/referencias/` (maqueta, criterios de exportación, logo)
 - [x] `CLAUDE.md`, `README.md`, `docs/PLAN.md`, `docs/HANDOFF.md`, `docs/DECISIONS.md`
@@ -15,16 +16,19 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [x] Repo en GitHub (`EmilioMacB/TallarTaller-Web`), `origin` agregado y push de `main`
 
 ## Fase 1 — Esqueleto del sitio (`web/`)
-- [ ] Crear Astro en `web/` con pnpm (plantilla mínima, TS `strictest`)
-- [ ] Endurecer pnpm en `pnpm-workspace.yaml` (p. ej. `minimumReleaseAge`; verificar nombres de opciones para pnpm 11) y revisar `approve-builds`
-- [ ] Prettier (+ plugin de Astro) y ESLint (+ plugin de Astro y TS)
-- [ ] Scripts `dev`, `build`, `check` (`astro check` + `eslint`) funcionando desde la raíz
-- [ ] Config i18n de Astro: `defaultLocale: 'es'`, `locales: ['es','en']`, ES sin prefijo
-- [ ] `.env.example` (vacío por ahora, documentado)
-- [ ] Estructura de carpetas `src/{styles,layouts,components,pages,i18n,content}`
-- [ ] Verificar: `pnpm check` y `pnpm build` pasan; página "hola" en `pnpm dev`
 
-## Fase 2 — Maquetación con contenido de ejemplo *(prioridad actual del cliente)*
+- [x] Crear Astro 7 en `web/` con pnpm (plantilla mínima, TS `strictest`, alias `@/*` → `src/*`)
+- [x] Endurecer pnpm en `pnpm-workspace.yaml` (`minimumReleaseAge`, `trustPolicy`, `blockExoticSubdeps`, `strictDepBuilds`, `allowBuilds`)
+- [x] Prettier (+ plugin de Astro) en la raíz y ESLint 10 (+ plugin de Astro y typescript-eslint strict) en `web/`
+- [x] Scripts `dev`, `build`, `preview`, `check` (`astro check` + `eslint` + `prettier --check`), `lint`, `format` desde la raíz
+- [x] Config i18n de Astro (`es` sin prefijo, `en` con prefijo) + `src/i18n/{ui,routes,utils}.ts` con rutas traducidas
+- [x] `src/config.ts` (`features.projectIndex`, `splash.ttlHours`)
+- [x] `.env.example` documentado
+- [x] Estructura `src/{styles,layouts,components,pages,i18n,content}` + `BaseLayout.astro`
+- [x] Verificado: `pnpm check` (0 errores/warnings/hints) y `pnpm build`; `/` y `/en` responden 200 con su `lang`
+
+## Fase 2 — Maquetación con contenido de ejemplo _(prioridad actual del cliente)_
+
 - [ ] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
 - [ ] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset; comparar Figtree y Nunito Sans contra Avenir; logo SVG con texto en trazos (Avenir + Ortica); `tokens.css` + `global.css`
 - [ ] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
@@ -38,6 +42,7 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [ ] 2.10 Revisión contra la maqueta con el cliente; ajustar tokens
 
 ## Fase 3 — Portal admin (`studio/`, Sanity)
+
 - [ ] Crear proyecto en Sanity con la cuenta del usuario; `pnpm create sanity` en `studio/`
 - [ ] Objetos: `localizedString`, `localizedText`, `galleryImage` (imagen, tipo foto/plano, pie, alt), `credit`
 - [ ] Documentos: `project`, `news`, `studioPage` (único), `siteSettings` (único), que reflejen `web/src/content/types.ts`
@@ -46,12 +51,14 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [ ] Invitar al hermano como editor
 
 ## Fase 4 — Conexión sitio ↔ Sanity
+
 - [ ] `lib/sanity/{client,queries,image}.ts`; `content/index.ts` lee de Sanity
 - [ ] Imágenes responsivas desde el CDN de Sanity (`srcset`, WebP/AVIF automático, lazy)
 - [ ] `getStaticPaths` para proyectos y noticias; respaldo al español
 - [ ] Retirar el mock o dejarlo solo para pruebas
 
 ## Fase 5 — Deploy
+
 - [ ] Cloudflare Pages conectado a GitHub (build `pnpm build`, salida `web/dist`)
 - [ ] Variables de entorno en Cloudflare
 - [ ] Deploy hook + webhook de Sanity al publicar/borrar
@@ -59,11 +66,13 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [ ] Prueba de punta a punta: publicar → rebuild → visible en ES/EN → borrar → desaparece
 
 ## Fase 6 — Dominio
+
 - [ ] Comprar `tallartaller.com` (Cloudflare Registrar) con la cuenta del usuario
 - [ ] DNS + dominio personalizado en Pages + HTTPS + redirección `www`
 - [ ] (Opcional) Cloudflare Email Routing → Gmail
 
 ## Fase 7 — Pulido y lanzamiento
+
 - [ ] SEO: meta, Open Graph, `sitemap`, `hreflang`, `robots.txt`
 - [ ] Favicon con el monograma "TT"
 - [ ] Auditoría de accesibilidad + Lighthouse ≥ 95 (escritorio y celular)
@@ -75,6 +84,7 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 ---
 
 ## Pendientes sueltos
+
 - Respuestas a las preguntas abiertas de `docs/DESIGN.md` §8.
 - ✅ Fuentes en `_privado/fuentes/` (Ortica Light/Bold `.otf`; Avenir LT Std y `.ttc` de macOS, solo para el logo). Falta: archivo del logo → `_privado/logo/`.
 - Fase 2: descargar el texto de la licencia OFL de Ortica (Collletttivo) y guardarlo junto a los `.woff2`; las `.otf` no traen la licencia incrustada.
