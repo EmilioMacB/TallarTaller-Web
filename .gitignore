@@ -23,5 +23,8 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .idea/
 
+# Archivos privados (fuentes originales con licencia de escritorio, etc.)
+_privado/
+
 # Claude Code: configuración personal
 .claude/settings.local.json

@@ -28,7 +28,8 @@ Escala propuesta (1440 px; ajustar):
 
 Colores: fondo `#fff`, texto `#000`. Nada más.
 
-**Pendiente**: el logo (`logo-tipografias.png`) combina "Tallar" en Avenir + "Taller" en Ortica, pero la maqueta usa Ortica en las dos palabras. ¿Cuál vale para el logo del sitio?
+### Logo (decisión del cliente, obligatoria)
+**"Tallar" en Avenir Book + "Taller" en Ortica Light**, como en `logo-tipografias.png` (la maqueta lo muestra todo en Ortica; manda la lámina del logo). Como el Avenir local no tiene licencia web, el logo se sirve como **SVG con el texto convertido a trazos** (`web/src/assets/logo.svg`): exportado desde el archivo de diseño o generado a partir de las fuentes locales. Lleva `aria-label="Tallar Taller"`. Aplica al logo de arriba a la izquierda y al título de la portada.
 
 ## 3. Retícula de escritorio (proporciones medidas en la captura de 1456 px)
 ```
@@ -48,7 +49,8 @@ Colores: fondo `#fff`, texto `#000`. Nada más.
 - Sin logo ni nav.
 
 ### 4.2 Inicio `/inicio` (pág. 2)
-- Logo arriba a la izquierda. Nav vertical abajo a la izquierda: Proyectos, Noticias, Taller, Contacto (Ortica Light, regular). El centro queda vacío.
+- Logo arriba a la izquierda. Nav vertical abajo a la izquierda: Proyectos, Noticias, Taller, Contacto (Ortica Light, regular). **El centro queda en blanco a propósito** (confirmado por el cliente: look editorial y limpio). Nada se despliega hasta que el usuario elige una sección.
+- El logo de las páginas internas lleva a `/inicio`, no a la portada.
 
 ### 4.3 Navegación en acordeón (págs. 3, 6, 8, 9)
 Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del contenido) y **abajo** (pegada al margen inferior).
@@ -71,6 +73,14 @@ Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del conten
 - Texto: sans, body, **alineado a la derecha**. La primera línea (subtítulo, p. ej. "Rehabilitación de vivienda moderna para albergar provisionalmente una fábrica de chocolate.") va separada como entrada. Párrafos separados por una línea en blanco. Se respetan las divisiones silábicas con `hyphens: auto` (`lang` correcto).
 - Créditos al final, alineados a la derecha: etiqueta en *itálica* (`Equipo:`, `Construcción:`, `Fotografías:`) y el valor debajo.
 - Planos: fondo blanco (así lo piden los criterios de exportación), pie pequeño abajo a la izquierda.
+
+### 4.4b Índice `/proyectos/indice` — propuesta desechable
+No está definido en la maqueta; se construye como **propuesta para presentar al cliente** y debe poder quitarse sin tocar nada más.
+- **Diseño**: tabla tipográfica a todo el ancho de las columnas central y derecha, sin líneas ni cajas. Columnas: `Nº` · `Proyecto` · `Año` · `Ubicación` · `Tipo`, en sans (meta), encabezados en Ortica. Filas ordenadas por número.
+- **Al pasar el cursor** por una fila: la fila va en bold y aparece la miniatura de portada del proyecto, fija en la columna central. En celular no hay miniatura, solo la lista.
+- Cada fila enlaza a la ficha.
+- **Desechable**: vive solo en `components/ProjectIndex*.astro` y en `pages/proyectos/indice.astro` (+ la ruta EN), y se activa con un solo interruptor (`features.projectIndex` en `web/src/config.ts`; en Sanity, un switch en Ajustes). Apagado = el enlace "Índice" desaparece del menú y la ruta no se genera. Si el cliente lo rechaza, se borran esos archivos y el interruptor.
+- Requiere en el modelo el campo `type` (L<string>, ej. "Rehabilitación", "Vivienda"), que es opcional.
 
 ### 4.5 Noticias `/noticias`, `/noticias/[slug]` (págs. 6–7)
 - Mismo patrón que proyectos: lista en el acordeón y ficha con el mismo componente de dos paneles. En la maqueta el contenido de la noticia es de ejemplo (repite Metiche Lab).
@@ -104,9 +114,7 @@ Solo **018 Metiche Lab** tiene ficha completa (texto íntegro en la pág. 4 del 
 **Noticias**: XIV Bienal Arq. Jal · Ateneo Tapatío · 30° Concurso ARPAFIL.
 
 ## 8. Preguntas abiertas de diseño
-1. ¿Qué muestra **Índice** (tabla con número, nombre, año, ubicación, tipo; ¿miniaturas?)?
-2. ¿`/inicio` se queda en blanco o lleva una imagen o proyecto destacado?
-3. ¿La portada sale en cada visita o solo en la primera?
-4. Logo: ¿Ortica + Ortica (maqueta) o Avenir + Ortica (lámina del logo)?
-5. Confirmar que el clic en el texto cambia **el panel derecho** a planos (§4.4).
-6. Ubicación del selector ES/EN (§6).
+Resueltas: `/inicio` en blanco (§4.2) · logo Avenir + Ortica (§2) · Índice como propuesta desechable (§4.4b).
+1. ¿La portada con "Entrar" sale **siempre** que alguien abre tallartaller.com, o solo la primera vez (las siguientes entraría directo a `/inicio`)? Propuesta: siempre, y la navegación interna nunca regresa a ella.
+2. Confirmar que el clic en el texto cambia **el panel derecho** a planos (§4.4).
+3. Ubicación del selector ES/EN (§6).

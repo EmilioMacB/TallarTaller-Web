@@ -12,6 +12,7 @@ Fuente de verdad en código: `web/src/content/types.ts` (Fase 2). Los esquemas d
 | `slug` | string | Generado del nombre: `metiche-lab`. Igual en ES y EN. |
 | `years` | `{ start: number; end?: number }` | "2023-2024"; sin `end` → "2023" |
 | `location` | L<string> | "Guadalajara, México." |
+| `type` | L<string>? | "Rehabilitación", "Vivienda"… Solo lo usa el Índice (propuesta desechable) |
 | `summary` | L<string> | Entrada / primera línea del texto |
 | `body` | L<rich text simple> | Párrafos, itálicas, enlaces. Sin títulos. |
 | `credits` | `{ role: L<string>; names: string }[]` | Equipo, Construcción, Fotografías… ordenable |

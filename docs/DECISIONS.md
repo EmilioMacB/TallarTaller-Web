@@ -17,3 +17,7 @@ Formato: fecha · decisión · por qué. Lo más nuevo, abajo. Si una decisión 
 | 2026-12-09 | Todas las cuentas (GitHub, Sanity, Cloudflare) a nombre del **usuario**; después da acceso al hermano | Avanzar sin depender de terceros. |
 | 2026-12-09 | Empezar con **contenido de ejemplo** (Metiche Lab) detrás de `web/src/content/index.ts` | El contenido real no está listo; cambiar a Sanity no tocará los componentes. |
 | 2026-12-09 | Ficha de proyecto con **dos paneles de scroll independiente**; clic en el texto → planos | Pedido del cliente. Interpretación (cambia el panel derecho, como en la pág. 5) por confirmar. |
+| 2026-12-09 | Logo = "Tallar" en Avenir + "Taller" en Ortica, servido como **SVG con texto en trazos** | Lo exige el cliente; el SVG evita servir el archivo de Avenir, que no tiene licencia web. |
+| 2026-12-09 | `/inicio` queda en blanco: solo logo + nav | Look editorial pedido por el cliente. |
+| 2026-12-09 | **Índice** = tabla (Nº, proyecto, año, ubicación, tipo) con miniatura al pasar el cursor, detrás de un interruptor (`features.projectIndex`) | Es una propuesta para el cliente: si no se queda, se borra sin tocar nada más. |
+| 2026-12-09 | Archivos de fuentes originales en `_privado/` (ignorado por git); al repo solo entra Ortica en `.woff2` | No publicar el Avenir con licencia de escritorio. |

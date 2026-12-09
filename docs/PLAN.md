@@ -12,7 +12,7 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [x] `docs/DESIGN.md` (maqueta en texto) y `docs/CONTENT-MODEL.md` (borrador)
 - [x] Skills `/retomar` y `/handoff`, `.claude/settings.json`
 - [x] Primer commit local
-- [ ] **Usuario**: crear repo privado en su GitHub → Claude agrega `origin` y hace push
+- [x] Repo en GitHub (`EmilioMacB/TallarTaller-Web`), `origin` agregado y push de `main`
 
 ## Fase 1 — Esqueleto del sitio (`web/`)
 - [ ] Crear Astro en `web/` con pnpm (plantilla mínima, TS `strictest`)
@@ -26,12 +26,13 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 
 ## Fase 2 — Maquetación con contenido de ejemplo *(prioridad actual del cliente)*
 - [ ] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
-- [ ] 2.2 Fuentes `.woff2` (Ortica; comparar Figtree y Nunito Sans contra Avenir) + `tokens.css` + `global.css`
+- [ ] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset; comparar Figtree y Nunito Sans contra Avenir; logo SVG con texto en trazos (Avenir + Ortica); `tokens.css` + `global.css`
 - [ ] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
 - [ ] 2.4 Portada `/` e `/inicio`
 - [ ] 2.5 Nav en acordeón (estados de DESIGN.md §4.3)
 - [ ] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos (§4.4)
-- [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto, Índice (después de resolver la pregunta abierta)
+- [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
+- [ ] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
 - [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
 - [ ] 2.9 Celular (DESIGN.md §5)
 - [ ] 2.10 Revisión contra la maqueta con el cliente; ajustar tokens
@@ -75,4 +76,5 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 
 ## Pendientes sueltos
 - Respuestas a las preguntas abiertas de `docs/DESIGN.md` §8.
-- Pedir al cliente: archivo de Ortica, logo vectorial, fotos y planos de Metiche Lab.
+- Usuario: copiar los `.otf`/`.ttc` a `_privado/fuentes/`. Si hay archivo del logo (AI/SVG/PDF), a `_privado/logo/`.
+- Fotos y planos reales de Metiche Lab: por ahora se usan imágenes temporales.
