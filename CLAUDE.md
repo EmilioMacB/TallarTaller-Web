@@ -40,6 +40,7 @@ pnpm check    # tipos (astro check) + lint
 ## Git
 - Rama principal `main`. Trabajo en ramas `feat/…`, `fix/…`, `docs/…` cuando el cambio no sea trivial.
 - Commits convencionales en inglés: `feat(web): add project gallery`, `docs: update handoff`.
+- **Sin atribución a Claude**: nunca agregar `Co-Authored-By`, "Generated with Claude Code" ni nada parecido en commits o PRs. El único autor es el usuario.
 - Commit o push solo cuando el usuario lo pida (`/handoff` incluye el commit).
 
 ## Mapa del repo

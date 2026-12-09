@@ -51,7 +51,7 @@ Escribe para alguien que **no vio esta conversación**: nada de "lo que hablamos
 - Si `$ARGUMENTS` trae notas, intégralas donde correspondan.
 
 ## 5. Commit
-Agrega los archivos cambiados **por nombre** (nunca `.env` ni secretos). Si hay código y docs, haz un commit por cada uno con mensajes convencionales en inglés (`feat(web): …`, `docs: update handoff`). Haz `git push` solo si el usuario lo pidió en esta sesión y existe `origin`.
+Agrega los archivos cambiados **por nombre** (nunca `.env` ni secretos). Si hay código y docs, haz un commit por cada uno con mensajes convencionales en inglés (`feat(web): …`, `docs: update handoff`). **Sin `Co-Authored-By` ni ninguna atribución a Claude.** Haz `git push` solo si el usuario lo pidió en esta sesión y existe `origin`.
 
 ## 6. Entregar al usuario
 Responde con:
