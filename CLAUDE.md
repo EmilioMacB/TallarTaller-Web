@@ -12,6 +12,14 @@ Sitio de portafolio de un taller de arquitectura (Guadalajara, MX) + portal admi
 - Registra en `docs/DECISIONS.md` cualquier decisión técnica que cambie el rumbo (una línea con el porqué).
 - Antes de proponer una dependencia nueva, justifica por qué la plataforma o el código propio no alcanzan.
 
+## Modo aprendizaje (el usuario quiere entender y depurar el proyecto)
+
+- Al terminar cada tarea, agrega una sección corta **"Cómo funciona"**: qué archivo es responsable de qué, cómo se conecta con lo existente y cómo verlo en el navegador (URL exacta).
+- Explica los conceptos nuevos (de Astro, CSS, TS, Sanity) la primera vez que aparecen, en lenguaje simple y con el ejemplo concreto del proyecto. No repitas lo que ya explicaste.
+- Cuando algo falle, explica la causa y cómo se diagnosticó (dónde mirar, qué mensaje lo delató), no solo el arreglo.
+- Mantén `docs/ARQUITECTURA.md` (mapa de carpetas, flujo de datos, guía de depuración) al día cuando aparezcan piezas nuevas.
+- Comentarios en el código: breves y del _porqué_; la explicación larga va en la respuesta o en ARQUITECTURA.md.
+
 ## Stack
 
 - **web/**: Astro (salida estática) + TypeScript estricto + CSS nativo con custom properties. Sin Tailwind ni frameworks de UI. JS del cliente solo donde haga falta (Vanilla, en `<script>` de Astro).
@@ -61,6 +69,7 @@ docs/PLAN.md            # fases y checkboxes
 docs/HANDOFF.md         # estado actual + siguiente paso
 docs/DECISIONS.md       # decisiones (fecha · qué · por qué)
 docs/DESIGN.md          # especificación visual de la maqueta
+docs/ARQUITECTURA.md    # cómo funciona: mapa, flujo, depuración
 docs/CONTENT-MODEL.md   # modelo de contenido (Fase 2+)
 docs/referencias/       # PDFs y logo originales
 web/                    # Astro (Fase 1+)

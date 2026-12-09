@@ -15,13 +15,16 @@ Sitio del taller de arquitectura Tallar Taller (Guadalajara, Jalisco, México) y
 
 ```bash
 pnpm install   # instalar dependencias
-pnpm dev       # servidor local del sitio
-pnpm build     # build de producción
-pnpm check     # tipos + lint
+pnpm dev       # servidor local → http://localhost:4321 (Ctrl+C para detener)
+pnpm build     # build de producción → web/dist/
+pnpm preview   # sirve web/dist/ para revisar la versión final
+pnpm check     # tipos + lint + formato
+pnpm format    # formatear con Prettier
 ```
 
 ## Documentación
 
+- [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): **cómo funciona el proyecto**, qué hace cada carpeta y cómo depurar
 - [docs/PLAN.md](docs/PLAN.md): hoja de ruta por fases
 - [docs/HANDOFF.md](docs/HANDOFF.md): estado actual y siguiente paso
 - [docs/DESIGN.md](docs/DESIGN.md): especificación visual (la maqueta en texto)

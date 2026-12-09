@@ -59,6 +59,7 @@ Escribe para alguien que **no vio esta conversación**: nada de "lo que hablamos
 - `docs/PLAN.md`: marca `[x]`/`[~]`, actualiza "Fase actual" y agrega a "Pendientes sueltos" lo que haya surgido fuera de fase.
 - `docs/DECISIONS.md`: una fila por cada decisión nueva (fecha · decisión · por qué). Si no hubo, no toques el archivo.
 - `docs/DESIGN.md` / `docs/CONTENT-MODEL.md`: solo si cambió algo de diseño o de modelo.
+- `docs/ARQUITECTURA.md`: si aparecieron archivos, carpetas o flujos nuevos (mapa, flujo de datos, guía de depuración).
 - Si `$ARGUMENTS` trae notas, intégralas donde correspondan.
 
 ## 5. Commit
