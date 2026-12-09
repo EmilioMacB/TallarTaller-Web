@@ -30,6 +30,7 @@ Colores: fondo `#fff`, texto `#000`. Nada más.
 
 ### Logo (decisión del cliente, obligatoria)
 **"Tallar" en Avenir Book + "Taller" en Ortica Light**, como en `logo-tipografias.png` (la maqueta lo muestra todo en Ortica; manda la lámina del logo). Como el Avenir local no tiene licencia web, el logo se sirve como **SVG con el texto convertido a trazos** (`web/src/assets/logo.svg`): exportado desde el archivo de diseño o generado a partir de las fuentes locales. Lleva `aria-label="Tallar Taller"`. Aplica al logo de arriba a la izquierda y al título de la portada.
+**Mientras no haya logo final**: el componente `Logo.astro` muestra un *placeholder* en texto: "Tallar" con la sans alternativa + "Taller" en Ortica. Cuando llegue el logo (o se genere el SVG a partir de las fuentes de `_privado/fuentes/`), solo se cambia el interior de `Logo.astro`.
 
 ## 3. Retícula de escritorio (proporciones medidas en la captura de 1456 px)
 ```
@@ -47,6 +48,9 @@ Colores: fondo `#fff`, texto `#000`. Nada más.
 - "Entrar" (sans, meta) centrado, ≈ 130 px debajo. Es un enlace a `/inicio`.
 - Pie: izquierda "Taller de Arquitectura" (Ortica); derecha "Guadalajara, Jalisco. México." (Ortica), alineados al margen inferior.
 - Sin logo ni nav.
+- **Frecuencia (decisión del cliente)**: la portada aparece en la primera visita y otra vez solo cuando ha pasado **un buen rato**. Un refresh o volver a abrir el sitio poco después **no** la muestra: entra directo a `/inicio`.
+  - Implementación: al hacer clic en "Entrar" se guarda en `localStorage` la hora (`tt:splashSeenAt`). Un script mínimo en el `<head>` de `/` revisa si esa hora es más reciente que `config.splash.ttlHours` (propuesta: **6 h**) y, si sí, hace `location.replace('/inicio')` antes de pintar la página, así no hay parpadeo. Sin JS, la portada se muestra siempre. Hacer clic en "Entrar" cuenta como haberla visto; abrir directo una página interna no.
+  - Dentro del sitio nada enlaza a `/`: el logo lleva a `/inicio`.
 
 ### 4.2 Inicio `/inicio` (pág. 2)
 - Logo arriba a la izquierda. Nav vertical abajo a la izquierda: Proyectos, Noticias, Taller, Contacto (Ortica Light, regular). **El centro queda en blanco a propósito** (confirmado por el cliente: look editorial y limpio). Nada se despliega hasta que el usuario elige una sección.
@@ -68,8 +72,9 @@ Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del conten
   - En escritorio la página mide exactamente `100dvh` y no tiene scroll general.
   - **Panel de imágenes** (columna central): fotos en vertical, una debajo de otra, cada una ajustada a la caja del panel (máx. ancho de la columna y máx. alto del panel; las verticales se centran, como en la pág. 5). Scroll propio.
   - **Panel derecho** (columna derecha): texto del proyecto + créditos, con su propio scroll.
-  - **Clic en el panel de texto → ese panel muestra los planos** (como en la pág. 5, donde el plano ocupa la columna derecha con su pie "Planta baja"). Otro clic regresa al texto. ⚠️ *Interpretación por confirmar: podría ser también que el cambio ocurra en el panel central.*
-  - Accesible: el disparador es un `<button>` con `aria-pressed` + una etiqueta discreta "Planos / Texto"; funciona con Enter y Espacio; fundido suave (desactivado con `prefers-reduced-motion`). Si el proyecto no tiene planos, no hay cambio ni etiqueta.
+  - **Clic en el panel de texto → ese mismo panel derecho se vuelve un scroll con los planos** (confirmado por el cliente; como en la pág. 5, plano con su pie "Planta baja"). Otro clic regresa al texto.
+  - **Cursor que lo anuncia**: al pasar el mouse sobre el panel derecho, el cursor del sistema se cambia por una etiqueta pequeña que sigue al puntero: "Ver planos" (o "Ver texto" si ya están los planos). Ortica, tamaño sublist, negro. Se implementa con un elemento que sigue `pointermove` (con `transform`) y `cursor: none` solo en ese panel; solo con `(hover: hover) and (pointer: fine)`. Fallback: `cursor: pointer`.
+  - Accesible: el disparador es un `<button>` con `aria-pressed` y una etiqueta oculta para lectores de pantalla; funciona con Enter y Espacio y tiene foco visible. Fundido suave, desactivado con `prefers-reduced-motion`. Si el proyecto no tiene planos, no hay cambio ni cursor especial.
 - Texto: sans, body, **alineado a la derecha**. La primera línea (subtítulo, p. ej. "Rehabilitación de vivienda moderna para albergar provisionalmente una fábrica de chocolate.") va separada como entrada. Párrafos separados por una línea en blanco. Se respetan las divisiones silábicas con `hyphens: auto` (`lang` correcto).
 - Créditos al final, alineados a la derecha: etiqueta en *itálica* (`Equipo:`, `Construcción:`, `Fotografías:`) y el valor debajo.
 - Planos: fondo blanco (así lo piden los criterios de exportación), pie pequeño abajo a la izquierda.
@@ -105,7 +110,7 @@ No está definido en la maqueta; se construye como **propuesta para presentar al
 - Portada igual, centrada.
 
 ## 6. Selector de idioma
-No está en la maqueta. Propuesta: "ES / EN" discreto en Ortica (tamaño sublist), abajo a la derecha en las páginas internas (en Contacto convive con el pie de ubicación). Validar con el cliente.
+Confirmado por el cliente: **"ES / EN" discreto, abajo a la derecha** (alineado con la última línea de la nav), en Ortica, tamaño sublist; el idioma activo va en bold. Fácil de encontrar pero sin llamar la atención. Aparece en todas las páginas, también en la portada, a la derecha junto al pie de ubicación. En Contacto convive con el pie de ubicación (el selector va debajo). Cada enlace lleva a la misma página en el otro idioma.
 
 ## 7. Contenido de ejemplo (para el mock de la Fase 2)
 **Proyectos** (número / nombre): 016 Atelier Metiche · 017 Estudio GL. · 018 Metiche Lab. · 022 Tallar Taller · 023 Proesa · 025 M.A. 189 · 026 Solé 70 · 029 Barra Metiche · 031 Casa Huerta · 032 M. Dieguez · 033 El viejo · 034 A. Ortega.
@@ -114,7 +119,5 @@ Solo **018 Metiche Lab** tiene ficha completa (texto íntegro en la pág. 4 del 
 **Noticias**: XIV Bienal Arq. Jal · Ateneo Tapatío · 30° Concurso ARPAFIL.
 
 ## 8. Preguntas abiertas de diseño
-Resueltas: `/inicio` en blanco (§4.2) · logo Avenir + Ortica (§2) · Índice como propuesta desechable (§4.4b).
-1. ¿La portada con "Entrar" sale **siempre** que alguien abre tallartaller.com, o solo la primera vez (las siguientes entraría directo a `/inicio`)? Propuesta: siempre, y la navegación interna nunca regresa a ella.
-2. Confirmar que el clic en el texto cambia **el panel derecho** a planos (§4.4).
-3. Ubicación del selector ES/EN (§6).
+Todas resueltas: `/inicio` en blanco (§4.2) · logo Avenir + Ortica (§2) · Índice desechable (§4.4b) · portada con expiración (§4.1) · planos en el panel derecho con cursor-etiqueta (§4.4) · ES/EN abajo a la derecha (§6).
+Por validar con el cliente cuando vea la Fase 2: duración exacta de la portada (6 h), textos del cursor ("Ver planos" / "Ver texto") y la propuesta de Índice.

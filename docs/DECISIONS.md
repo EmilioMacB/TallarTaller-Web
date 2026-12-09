@@ -20,4 +20,8 @@ Formato: fecha · decisión · por qué. Lo más nuevo, abajo. Si una decisión 
 | 2026-12-09 | Logo = "Tallar" en Avenir + "Taller" en Ortica, servido como **SVG con texto en trazos** | Lo exige el cliente; el SVG evita servir el archivo de Avenir, que no tiene licencia web. |
 | 2026-12-09 | `/inicio` queda en blanco: solo logo + nav | Look editorial pedido por el cliente. |
 | 2026-12-09 | **Índice** = tabla (Nº, proyecto, año, ubicación, tipo) con miniatura al pasar el cursor, detrás de un interruptor (`features.projectIndex`) | Es una propuesta para el cliente: si no se queda, se borra sin tocar nada más. |
+| 2026-12-09 | Portada con expiración: `localStorage` + `splash.ttlHours` (6 h); el refresh no la repite | Pedido del cliente: que no estorbe al refrescar, pero que reaparezca después de un rato. |
+| 2026-12-09 | Confirmado: el panel derecho cambia de texto a planos; un cursor-etiqueta ("Ver planos") lo anuncia | Pedido del cliente. |
+| 2026-12-09 | Selector ES/EN discreto abajo a la derecha | Pedido del cliente. |
+| 2026-12-09 | Logo con placeholder de texto en `Logo.astro` hasta tener el final | Todavía no hay archivo del logo. |
 | 2026-12-09 | Archivos de fuentes originales en `_privado/` (ignorado por git); al repo solo entra Ortica en `.woff2` | No publicar el Avenir con licencia de escritorio. |

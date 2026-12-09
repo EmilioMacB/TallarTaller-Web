@@ -21,8 +21,9 @@ Fase 0 terminada → **siguiente: Fase 1 — Esqueleto del sitio**
 5. Verificar `pnpm check` y `pnpm build` desde la raíz.
 
 ## Preguntas abiertas / bloqueos
-- **Usuario**: copiar las fuentes a `_privado/fuentes/` (necesarias en la Fase 2, no en la 1).
-- `docs/DESIGN.md` §8: si la portada sale siempre o solo la primera vez · confirmar el panel de planos · dónde va el selector ES/EN.
+- Ninguno para la Fase 1. Todas las preguntas de diseño están resueltas (`docs/DESIGN.md` §8).
+- Falta el logo final: se usa un placeholder en `Logo.astro` (DESIGN.md §2).
+- Fuentes ya en `_privado/fuentes/`. Para convertir a `.woff2` en la Fase 2 hace falta una herramienta (fonttools/brotli en un venv de Python o un paquete de npm); no está instalada.
 
 ## Contexto útil (no obvio en el código)
 - pnpm 11.9.0 ya está instalado vía nvm (Node 24.14); no hace falta corepack.

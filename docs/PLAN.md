@@ -28,9 +28,9 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [ ] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
 - [ ] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset; comparar Figtree y Nunito Sans contra Avenir; logo SVG con texto en trazos (Avenir + Ortica); `tokens.css` + `global.css`
 - [ ] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
-- [ ] 2.4 Portada `/` e `/inicio`
+- [ ] 2.4 Portada `/` (con expiración, DESIGN.md §4.1) e `/inicio`; `Logo.astro` con placeholder
 - [ ] 2.5 Nav en acordeón (estados de DESIGN.md §4.3)
-- [ ] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos (§4.4)
+- [ ] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos en el panel derecho + cursor-etiqueta (§4.4)
 - [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
 - [ ] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
 - [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
@@ -76,5 +76,6 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 
 ## Pendientes sueltos
 - Respuestas a las preguntas abiertas de `docs/DESIGN.md` §8.
-- Usuario: copiar los `.otf`/`.ttc` a `_privado/fuentes/`. Si hay archivo del logo (AI/SVG/PDF), a `_privado/logo/`.
+- ✅ Fuentes en `_privado/fuentes/` (Ortica Light/Bold `.otf`; Avenir LT Std y `.ttc` de macOS, solo para el logo). Falta: archivo del logo → `_privado/logo/`.
+- Fase 2: descargar el texto de la licencia OFL de Ortica (Collletttivo) y guardarlo junto a los `.woff2`; las `.otf` no traen la licencia incrustada.
 - Fotos y planos reales de Metiche Lab: por ahora se usan imágenes temporales.
