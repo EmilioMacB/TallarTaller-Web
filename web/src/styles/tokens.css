@@ -1,0 +1,67 @@
+/*
+ * Tokens de diseño (docs/DESIGN.md §2–3). Único lugar con valores de color, tipo y espacio.
+ * Mobile-first: los valores base son para celular; el bloque de escritorio ajusta la escala de 1440 px.
+ */
+:root {
+  /* Color: blanco y negro, el color lo ponen las fotos. */
+  --color-bg: #fff;
+  --color-text: #000;
+
+  /* Familias */
+  --font-serif: 'Ortica', 'Times New Roman', serif;
+  --font-sans: 'Figtree', 'Avenir Next', 'Avenir', system-ui, sans-serif;
+
+  /* Pesos. Figtree es variable: 330 iguala el "color" de Avenir Book. */
+  --fw-serif: 300;
+  --fw-serif-active: 700;
+  --fw-sans: 330;
+
+  /* Escala tipográfica (celular) */
+  --fs-display: 2rem;
+  --fs-logo: 1.25rem;
+  --fs-nav: 1.125rem;
+  --fs-title: 1.125rem;
+  --fs-sublist: 0.875rem;
+  --fs-body: 0.875rem;
+  --fs-meta: 0.875rem;
+  --fs-caption: 0.6875rem;
+
+  --lh-body: 1.25;
+  --lh-tight: 1.1;
+  --tracking-body: 0.02em;
+
+  /* Espacios */
+  --space-margin: 1.25rem; /* margen lateral e inferior */
+  --space-gutter: 1rem; /* entre columnas */
+  --space-paragraph: 1lh; /* "una línea en blanco" entre párrafos */
+  --nav-step: 1.625rem; /* paso entre líneas de la nav (≈ 26 px) */
+
+  /* Retícula de escritorio (proporciones de la maqueta, DESIGN.md §3) */
+  --col-nav: 11.7%;
+  --col-gutter: 2.5%;
+  --band-top: 6.25rem; /* banda superior ≈ 100 px */
+  --content-top: 27dvh; /* inicio de la zona de contenido */
+
+  /* Movimiento */
+  --duration-fade: 200ms;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --fs-display: 3rem;
+    --fs-logo: 1.5rem;
+    --fs-sublist: 0.8125rem;
+    --fs-body: 0.8125rem;
+    --fs-meta: 0.8125rem;
+    --fs-caption: 0.625rem;
+
+    --space-margin: 2.6vw;
+    --space-gutter: 2.5vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fade: 0ms;
+  }
+}

@@ -4,6 +4,7 @@
  * el layout con logo y navegación (SiteLayout) se construye en la Fase 2.
  */
 import { getLangFromUrl } from '@/i18n/utils';
+import '@/styles/global.css';
 
 interface Props {
   title: string;
@@ -20,6 +21,9 @@ const lang = getLangFromUrl(Astro.url);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <!-- Las dos fuentes que aparecen en todas las páginas: evitan el salto de texto al cargar. -->
+    <link rel="preload" href="/fonts/ortica-light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin />
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
