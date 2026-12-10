@@ -1,6 +1,6 @@
 # PLAN.md — Hoja de ruta
 
-Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.7).**
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.7c, luego 2.7b).**
 Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
 
 ---
@@ -37,8 +37,13 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - **Desde 2.5, cada subfase se revisa también a 390 px** (captura móvil además de 1440 px); 2.9 queda como repaso final.
 - [x] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos en el panel derecho + cursor-etiqueta (§4.4)
   - Celular: el encabezado va en una segunda línea de la banda (DECISIONS.md). Componentes `Entry*` listos para reusar en la ficha de noticia (2.7).
-- [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
-  - Crear también `/proyectos` y `/noticias` (+ EN) como páginas de sección: acordeón abierto y centro en blanco (hoy los enlaces de la nav dan 404).
+- [x] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
+  - `/proyectos` y `/noticias` (+ EN) como páginas de sección (acordeón abierto, centro en blanco; en celular la nav en la página, como Inicio). `NewsView`, `StudioView`, `ContactView`.
+  - Pendiente con contenido real: `News.externalUrl` y `relatedProject` existen en el modelo pero la ficha aún no los muestra (definir con el cliente dónde van).
+- [ ] 2.7c Nav: animación del acordeón y scroll de la lista
+  - Animación entre páginas con View Transitions nativas (`@view-transition { navigation: auto }` + `view-transition-name` por sección; sin dependencias ni router de Astro). Las secciones se deslizan a su lugar y la lista aparece; sin animación en navegadores sin soporte y con `prefers-reduced-motion`.
+  - Solo la lista abierta hace scroll (sin barra visible); las secciones de abajo se quedan fijas. JS mínimo para llevar a la vista el elemento activo si está abajo.
+  - Para probar: proyectos de ejemplo extra en `mock.ts` (solo mock). **Los números se quedan como los del taller** (016, 018…): no son consecutivos a propósito (decisión del usuario, 2026-12-09).
 - [ ] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
 - [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
 - [ ] 2.9 Celular (DESIGN.md §5)
