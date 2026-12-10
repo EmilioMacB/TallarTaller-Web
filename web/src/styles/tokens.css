@@ -46,6 +46,8 @@
 
   /* Movimiento */
   --duration-fade: 200ms;
+  --duration-nav: 500ms; /* acordeón entre páginas (View Transitions) */
+  --ease-nav: cubic-bezier(0.4, 0, 0.2, 1); /* acelera y frena suave: sin arranque brusco */
 }
 
 @media (min-width: 64rem) {

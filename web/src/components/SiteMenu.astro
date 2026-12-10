@@ -92,8 +92,10 @@ const t = useTranslations(lang);
     font-size: var(--fs-nav);
   }
 
+  /* min-block-size: 0 deja que la nav mida lo que sobra de la pantalla y no lo que pide su lista. */
   .menu-nav {
     flex: 1;
+    min-block-size: 0;
   }
 
   /* Escritorio: deshace el popover y vuelve a ser la columna de la retícula. */

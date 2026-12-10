@@ -183,10 +183,18 @@ const menuId = 'site-menu';
       grid-row: 2;
     }
 
+    /*
+     * La nav mide siempre lo que queda de la ventana bajo --content-top (aunque la
+     * página sea más larga) y se queda fija al hacer scroll: así sus secciones de
+     * abajo no se van y la lista abierta hace scroll por dentro.
+     */
     .nav {
       grid-column: 1;
       grid-row: 2;
-      min-block-size: 0; /* deja que la nav haga scroll si la lista no cabe */
+      position: sticky;
+      inset-block-start: var(--content-top);
+      align-self: start;
+      block-size: calc(100dvh - var(--content-top) - var(--space-margin));
     }
 
     .lang {

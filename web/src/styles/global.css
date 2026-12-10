@@ -105,6 +105,81 @@ a {
   white-space: nowrap;
 }
 
+/*
+ * Animación entre páginas (View Transitions entre documentos, DESIGN.md §4.3).
+ * El navegador fotografía la página vieja y la nueva; lo que tenga el mismo
+ * `view-transition-name` en ambas (las secciones de la nav, ver SiteNav.astro) se
+ * desliza de un lugar al otro, y el resto se funde. Sin soporte o con movimiento
+ * reducido, la navegación es normal: por eso va dentro del @media.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-nav);
+  animation-timing-function: var(--ease-nav);
+}
+
+/* El contenido (todo lo que no es la nav) se funde rápido: menos tiempo con las dos páginas encimadas. */
+::view-transition-group(root) {
+  animation-duration: var(--duration-fade);
+}
+
+/*
+ * Títulos de sección y lista que están en las dos páginas: el navegador encimaría la
+ * foto vieja (p. ej. regular) y la nueva (bold) a media opacidad, y el cambio de
+ * peso se vería como un fantasma. Se muestra solo la nueva desde el primer cuadro:
+ * el peso cambia al instante y lo único que se anima es el movimiento.
+ */
+::view-transition-old(*.nav-section),
+::view-transition-old(*.nav-list) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(*.nav-section),
+::view-transition-new(*.nav-list) {
+  animation: none;
+}
+
+/* Tamaño natural: el bold es más ancho que el regular y la foto no debe estirarse. */
+::view-transition-new(*.nav-section) {
+  inline-size: auto;
+}
+
+/* Lista que aparece (sin pareja en la página vieja): entra cuando las secciones ya se movieron. */
+::view-transition-new(*.nav-list):only-child {
+  animation: vt-fade-in calc(var(--duration-nav) * 0.5) ease-out calc(var(--duration-nav) * 0.65)
+    both;
+}
+
+/* Lista o título que se van: salen rápido para no cruzarse con las secciones que se mueven. */
+::view-transition-old(*.nav-list):only-child,
+::view-transition-old(*.nav-section):only-child {
+  opacity: 1;
+  animation: vt-fade-out calc(var(--duration-nav) * 0.3) ease-out both;
+}
+
+/* Título que aparece sin pareja (p. ej. al cerrar el menú celular): fundido normal. */
+::view-transition-new(*.nav-section):only-child {
+  animation: vt-fade-in var(--duration-fade) ease-out both;
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

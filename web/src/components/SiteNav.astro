@@ -2,7 +2,8 @@
 /**
  * Navegación principal en acordeón (DESIGN.md §4.3). Dos zonas en una columna:
  * arriba, las secciones hasta la abierta (con su lista); abajo, el resto.
- * Sin lista abierta, las cuatro van abajo. Son enlaces normales: cero JS.
+ * Sin lista abierta, las cuatro van abajo. Son enlaces normales; el único JS es el
+ * script en línea que acomoda el scroll de la lista abierta.
  */
 import { config } from '@/config';
 import { formatProjectNumber, getNews, getProjects, localize } from '@/content';
@@ -65,12 +66,22 @@ const bottomStart = openIndex + 1;
       // "page" si es justo esta página; "true" si estamos dentro de la sección (p. ej. una ficha).
       const state = pathname === href ? 'page' : 'true';
       return (
-        <li class:list={{ bottom: i === bottomStart }}>
-          <a href={href} aria-current={section === current ? state : undefined}>
+        <li class:list={{ bottom: i === bottomStart, open: i === openIndex }}>
+          {/* El nombre empareja esta sección con la misma en la página siguiente (global.css). */}
+          <a
+            class="section"
+            href={href}
+            aria-current={section === current ? state : undefined}
+            style={`view-transition-name: nav-${section}`}
+          >
             {t(`nav.${section}`)}
           </a>
           {i === openIndex && items && (
-            <ul class="entries">
+            <ul
+              class="entries"
+              data-nav-list={section}
+              style={`view-transition-name: nav-list-${section}`}
+            >
               {items.map((item) => (
                 <li>
                   <a
@@ -90,15 +101,58 @@ const bottomStart = openIndex + 1;
   </ul>
 </nav>
 
+<!--
+  Script en línea (no módulo): corre mientras el navegador lee el HTML, antes de pintar,
+  así la lista ya sale en su lugar y la View Transition no la ve saltar.
+  1) Devuelve la lista al scroll que tenía en la página anterior.
+  2) Si el elemento activo quedó fuera de la vista, mueve solo la lista (no la página).
+-->
+<script is:inline>
+  (() => {
+    const list = document.querySelector('[data-nav-list]');
+    if (!list) return;
+    const key = `nav-scroll-${list.dataset.navList}`;
+    let saved = 0;
+    try {
+      saved = Number(sessionStorage.getItem(key)) || 0;
+      addEventListener('pagehide', () => sessionStorage.setItem(key, String(list.scrollTop)));
+    } catch {
+      // sessionStorage bloqueado (modo privado estricto): solo se pierde la memoria del scroll.
+    }
+    const reveal = () => {
+      list.scrollTop = saved;
+      const active = list.querySelector('[aria-current="page"]');
+      if (!active) return;
+      const box = list.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.top < box.top) list.scrollTop += item.top - box.top;
+      else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
+    };
+    reveal();
+    // Con la fuente real los nombres largos pueden partirse en dos líneas y la lista crece
+    // (antes de eso, el navegador recorta el scroll guardado al máximo que cabe): se repite.
+    document.fonts.ready.then(reveal);
+    // Celular: dentro del menú cerrado no hay medidas; se revisa al abrirlo.
+    list.closest('[popover]')?.addEventListener('toggle', (event) => {
+      if (event.newState === 'open') reveal();
+    });
+  })();
+</script>
+
 <style>
   .site-nav {
     block-size: 100%;
   }
 
+  /*
+   * Alto fijo (el de la columna): la sección abierta se encoge y solo su lista hace
+   * scroll; las secciones de arriba y de abajo no se mueven. Donde la nav va en la
+   * página (Inicio en celular) el 100% no aplica y la lista se muestra completa.
+   */
   .sections {
     display: flex;
     flex-direction: column;
-    min-block-size: 100%;
+    block-size: 100%;
     font-family: var(--font-serif);
     font-weight: var(--fw-serif);
     font-size: var(--fs-nav);
@@ -112,8 +166,37 @@ const bottomStart = openIndex + 1;
     padding-block-start: var(--nav-step);
   }
 
+  /* Ancho del texto (no de la columna): así la "foto" que se desliza es solo la palabra. */
+  .section {
+    display: block;
+    inline-size: fit-content;
+    view-transition-class: nav-section;
+  }
+
+  .open {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  /*
+   * El padding/margen negativo a los lados deja espacio al contorno de foco, que el
+   * scroll recortaría. Arriba y abajo no hace falta (cabe en el interlineado) y
+   * dejaría ver la lista encima del título de la sección.
+   */
   .entries {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding-inline: 0.25em;
+    margin-inline: -0.25em;
     font-size: var(--fs-sublist);
+    view-transition-class: nav-list;
+  }
+
+  .entries::-webkit-scrollbar {
+    display: none;
   }
 
   /* El "+" es decorativo: los lectores de pantalla no lo leen. */

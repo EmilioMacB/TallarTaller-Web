@@ -98,8 +98,16 @@ const metiche: Project = {
 
 // --- Resto de proyectos: solo lo necesario para el menú y el Índice ----------------------
 
-function stub(number: number, name: string, slug: string, start: number, type: L<string>): Project {
-  const cover = img(`${slug}-fotografia-01`, {
+function stub(
+  number: number,
+  name: string,
+  slug: string,
+  start: number,
+  type: L<string>,
+  /** Slug de otro proyecto cuya foto se reusa (relleno sin imagen propia). */
+  photoFrom = slug,
+): Project {
+  const cover = img(`${photoFrom}-fotografia-01`, {
     es: `${name}, fotografía 1`,
     en: `${name}, photograph 1`,
   });
@@ -136,6 +144,19 @@ export const projects: Project[] = [
   stub(32, 'M. Dieguez', 'm-dieguez', 2025, RENOVATION),
   stub(33, 'El viejo', 'el-viejo', 2025, RENOVATION),
   stub(34, 'A. Ortega', 'a-ortega', 2026, HOUSING),
+  // Relleno inventado (2.7c): alarga la lista para probar su scroll. Quitar con contenido real.
+  stub(36, 'Casa Tepic', 'casa-tepic', 2026, HOUSING, 'casa-huerta'),
+  stub(37, 'Café Nido', 'cafe-nido', 2026, INTERIOR, 'barra-metiche'),
+  stub(39, 'Patio Libertad', 'patio-libertad', 2026, RENOVATION, 'el-viejo'),
+  stub(40, 'Taller Mezquitán', 'taller-mezquitan', 2026, INTERIOR, 'tallar-taller'),
+  stub(41, 'Casa Chapalita', 'casa-chapalita', 2026, HOUSING, 'sole-70'),
+  stub(43, 'Oficina Lafayette', 'oficina-lafayette', 2026, INTERIOR, 'estudio-gl'),
+  stub(44, 'Edificio Juárez', 'edificio-juarez', 2026, RENOVATION, 'proesa'),
+  stub(45, 'Casa Colomos', 'casa-colomos', 2026, HOUSING, 'a-ortega'),
+  stub(47, 'Galería Analco', 'galeria-analco', 2026, INTERIOR, 'atelier-metiche'),
+  stub(48, 'Vivienda Santa Tere', 'vivienda-santa-tere', 2026, HOUSING, 'ma-189'),
+  stub(50, 'Local Providencia', 'local-providencia', 2026, INTERIOR, 'm-dieguez'),
+  stub(51, 'Casa Zapopan', 'casa-zapopan', 2026, HOUSING, 'casa-huerta'),
 ];
 
 // --- Noticias (en la maqueta la ficha repite el contenido de Metiche Lab) -----------------
