@@ -64,7 +64,7 @@ Escribe para alguien que **no vio esta conversación**: nada de "lo que hablamos
 
 ## 5. Commit
 
-Agrega los archivos cambiados **por nombre** (nunca `.env` ni secretos). Si hay código y docs, haz un commit por cada uno con mensajes convencionales en inglés (`feat(web): …`, `docs: update handoff`). **Sin `Co-Authored-By` ni ninguna atribución a Claude.** Haz `git push` solo si el usuario lo pidió en esta sesión y existe `origin`.
+Agrega los archivos cambiados **por nombre** (nunca `.env` ni secretos). Si hay código y docs, haz un commit por cada uno con mensajes convencionales en inglés (`feat(web): …`, `docs: update handoff`). **Sin `Co-Authored-By` ni ninguna atribución a Claude.** Después haz siempre `git push` (si existe `origin`). Si el push falla (rechazado, sin red, sin permisos), no fuerces nada: repórtalo tal cual en la entrega.
 
 ## 6. Entregar al usuario
 
