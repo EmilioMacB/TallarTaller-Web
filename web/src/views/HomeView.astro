@@ -7,6 +7,7 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 const settings = await getSiteSettings();
 ---
 
-<SiteLayout alternates={getAlternates('home')}>
+<!-- En celular la nav se queda a la vista: en Inicio es el contenido de la página. -->
+<SiteLayout alternates={getAlternates('home')} inlineNav>
   <h1 class="visually-hidden">{settings.seo.title}</h1>
 </SiteLayout>

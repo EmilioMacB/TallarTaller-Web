@@ -1,0 +1,120 @@
+---
+/**
+ * Contenedor de la nav (DESIGN.md §4.3 y §5).
+ * Escritorio: la columna izquierda, siempre visible.
+ * Celular: pantalla completa que abre el botón "Menú" de la banda. Usa el atributo
+ * HTML `popover`: el navegador lo abre, lo cierra con Esc y devuelve el foco, sin JS propio.
+ * Con `inline` (Inicio en celular) la nav se queda en la página y no hay popover.
+ */
+import Logo from '@/components/Logo.astro';
+import SiteNav, { type Section } from '@/components/SiteNav.astro';
+import { getPath } from '@/i18n/routes';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  /** El mismo id va en el `popovertarget` del botón "Menú". */
+  id: string;
+  lang: Lang;
+  current?: Section | undefined;
+  inline?: boolean;
+}
+
+const { id, lang, current, inline = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div id={id} class="menu" popover={inline ? undefined : 'auto'} data-site-menu>
+  {!inline && (
+    <div class="menu-bar">
+      <a href={getPath('home', lang)}>
+        <Logo />
+      </a>
+      <button type="button" popovertarget={id} popovertargetaction="hide" autofocus>
+        {t('nav.close')}
+      </button>
+    </div>
+  )}
+  <div class="menu-nav">
+    <SiteNav lang={lang} current={current} />
+  </div>
+</div>
+
+<script>
+  // Un popover abierto vive en la "capa superior" del navegador y el CSS no puede
+  // devolverlo a la retícula: si la ventana crece a escritorio (p. ej. al girar una
+  // tablet) con el menú abierto, se cierra. Mismo corte que el @media de abajo.
+  const desktop = matchMedia('(min-width: 64rem)');
+  desktop.addEventListener('change', ({ matches }) => {
+    const menu = document.querySelector<HTMLElement>('[data-site-menu]:popover-open');
+    if (matches) menu?.hidePopover();
+  });
+</script>
+
+<style>
+  /*
+   * Celular, menú abierto: tapa la página y repite su banda (logo + botón en el mismo
+   * lugar que "Menú"), así abrir y cerrar no mueve nada. Solo se fija `display` en
+   * :popover-open: el navegador lo oculta (display: none) mientras está cerrado.
+   */
+  .menu[popover] {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    border: 0;
+    padding: var(--space-margin);
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nav-step);
+  }
+
+  .menu-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-gutter);
+  }
+
+  .menu-bar button {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-nav);
+  }
+
+  .menu-nav {
+    flex: 1;
+  }
+
+  /* Escritorio: deshace el popover y vuelve a ser la columna de la retícula. */
+  @media (min-width: 64rem) {
+    .menu,
+    .menu[popover] {
+      display: block;
+      position: static;
+      inline-size: auto;
+      block-size: 100%;
+      padding: 0;
+      background: none;
+      overflow-y: auto;
+    }
+
+    .menu-bar {
+      display: none;
+    }
+
+    .menu-nav {
+      block-size: 100%;
+    }
+  }
+</style>

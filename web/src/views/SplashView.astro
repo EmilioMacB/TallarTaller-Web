@@ -95,22 +95,41 @@ const ttlMs = config.splash.ttlHours * 60 * 60 * 1000;
     font-size: var(--fs-meta);
   }
 
+  /*
+   * Celular: el lema arriba y la ubicación debajo, como un solo bloque de dos líneas;
+   * ES/EN a la derecha de la ubicación. `display: contents` deja que los hijos de
+   * .foot-end se acomoden directo en la retícula del pie.
+   */
   .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--space-gutter);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: var(--space-gutter);
     font-family: var(--font-serif);
     font-weight: var(--fw-serif);
     font-size: var(--fs-nav);
     line-height: var(--nav-step);
   }
 
+  .foot > p {
+    grid-column: 1 / -1;
+  }
+
   .foot-end {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-gutter);
+    display: contents;
+  }
+
+  @media (min-width: 64rem) {
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+
+    .foot-end {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-gutter);
+    }
   }
 </style>

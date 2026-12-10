@@ -1,8 +1,11 @@
 ---
 /**
- * Navegación principal, estado cerrado (DESIGN.md §4.2): las cuatro secciones
- * abajo a la izquierda. El acordeón con listas (§4.3) llega en la subfase 2.5.
+ * Navegación principal en acordeón (DESIGN.md §4.3). Dos zonas en una columna:
+ * arriba, las secciones hasta la abierta (con su lista); abajo, el resto.
+ * Sin lista abierta, las cuatro van abajo. Son enlaces normales: cero JS.
  */
+import { config } from '@/config';
+import { formatProjectNumber, getNews, getProjects, localize } from '@/content';
 import { getPath } from '@/i18n/routes';
 import type { Lang } from '@/i18n/ui';
 import { getPathname, useTranslations } from '@/i18n/utils';
@@ -14,23 +17,73 @@ interface Props {
   current?: Section | undefined;
 }
 
+interface Item {
+  href: string;
+  label: string;
+  /** Las fichas llevan el prefijo "+ "; "Índice", no. */
+  plus: boolean;
+}
+
 const { lang, current } = Astro.props;
 const t = useTranslations(lang);
 const sections: Section[] = ['projects', 'news', 'studio', 'contact'];
 const pathname = getPathname(Astro.url);
+
+/** Lista que despliega una sección; solo Proyectos y Noticias tienen. */
+async function getItems(section: Section): Promise<Item[] | undefined> {
+  if (section === 'projects') {
+    const index: Item[] = config.features.projectIndex
+      ? [{ href: getPath('projectIndex', lang), label: t('nav.index'), plus: false }]
+      : [];
+    const projects = (await getProjects()).map((project) => ({
+      href: getPath('projects', lang, project.slug),
+      label: `${formatProjectNumber(project.number)} / ${project.name}`,
+      plus: true,
+    }));
+    return [...index, ...projects];
+  }
+  if (section === 'news') {
+    return (await getNews()).map((item) => ({
+      href: getPath('news', lang, item.slug),
+      label: localize(item.title, lang),
+      plus: true,
+    }));
+  }
+  return undefined;
+}
+
+const items = current ? await getItems(current) : undefined;
+const openIndex = current && items ? sections.indexOf(current) : -1;
+// La zona de abajo empieza justo después de la sección abierta (o en la primera si no hay).
+const bottomStart = openIndex + 1;
 ---
 
 <nav class="site-nav" aria-label={t('nav.label')}>
-  <ul>
-    {sections.map((section) => {
+  <ul class="sections">
+    {sections.map((section, i) => {
       const href = getPath(section, lang);
       // "page" si es justo esta página; "true" si estamos dentro de la sección (p. ej. una ficha).
       const state = pathname === href ? 'page' : 'true';
       return (
-        <li>
+        <li class:list={{ bottom: i === bottomStart }}>
           <a href={href} aria-current={section === current ? state : undefined}>
             {t(`nav.${section}`)}
           </a>
+          {i === openIndex && items && (
+            <ul class="entries">
+              {items.map((item) => (
+                <li>
+                  <a
+                    class:list={{ plus: item.plus }}
+                    href={item.href}
+                    aria-current={pathname === item.href ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       );
     })}
@@ -38,11 +91,34 @@ const pathname = getPathname(Astro.url);
 </nav>
 
 <style>
-  ul {
+  .site-nav {
+    block-size: 100%;
+  }
+
+  .sections {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
     font-family: var(--font-serif);
     font-weight: var(--fw-serif);
     font-size: var(--fs-nav);
     line-height: var(--nav-step);
+  }
+
+  /* El margen automático empuja esta sección y las siguientes al fondo; el padding
+     garantiza una línea de aire si la lista abierta llena la columna. */
+  .bottom {
+    margin-block-start: auto;
+    padding-block-start: var(--nav-step);
+  }
+
+  .entries {
+    font-size: var(--fs-sublist);
+  }
+
+  /* El "+" es decorativo: los lectores de pantalla no lo leen. */
+  .plus::before {
+    content: '+\00a0' / '';
   }
 
   [aria-current] {
