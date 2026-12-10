@@ -1,0 +1,71 @@
+---
+/**
+ * Contacto (DESIGN.md §4.7): correo e Instagram al centro de la página y la ubicación
+ * abajo a la derecha, sobre el selector ES/EN.
+ */
+import { getSiteSettings, localize } from '@/content';
+import { getAlternates } from '@/i18n/routes';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const settings = await getSiteSettings();
+const title = t('nav.contact');
+---
+
+<SiteLayout title={title} alternates={getAlternates('contact')} section="contact">
+  <h1 class="visually-hidden">{title}</h1>
+  <div class="center">
+    <address>
+      <a href={`mailto:${settings.email}`}>{settings.email}</a>
+      <a href={`https://www.instagram.com/${settings.instagram}/`} rel="me">
+        {t('contact.instagram')} @{settings.instagram}
+      </a>
+    </address>
+  </div>
+  <p slot="foot" class="location">
+    {localize(settings.location, lang)}
+  </p>
+</SiteLayout>
+
+<style>
+  .center {
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+  }
+
+  address {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-paragraph);
+    font-size: var(--fs-meta);
+    font-style: normal;
+  }
+
+  .location {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-nav);
+    line-height: var(--nav-step);
+  }
+
+  /*
+   * Escritorio: centrado en la ventana, no en el área de contenido (que empieza
+   * debajo de la banda y a la derecha de la nav). La capa no recibe clics para no
+   * tapar el logo ni la nav; solo los enlaces.
+   */
+  @media (min-width: 64rem) {
+    .center {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    address a {
+      pointer-events: auto;
+    }
+  }
+</style>

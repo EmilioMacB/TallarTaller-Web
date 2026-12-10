@@ -1,0 +1,24 @@
+---
+/**
+ * Página de sección (/proyectos, /noticias): el acordeón abierto con su lista y el
+ * centro en blanco, como Inicio (DESIGN.md §4.2–4.3). En celular la lista es el
+ * contenido de la página, así que la nav se queda a la vista.
+ */
+import type { Section } from '@/components/SiteNav.astro';
+import { getAlternates } from '@/i18n/routes';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  /** Solo las secciones que despliegan una lista. */
+  section: Extract<Section, 'projects' | 'news'>;
+}
+
+const { section } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const title = t(`nav.${section}`);
+---
+
+<SiteLayout title={title} alternates={getAlternates(section)} section={section} inlineNav>
+  <h1 class="visually-hidden">{title}</h1>
+</SiteLayout>

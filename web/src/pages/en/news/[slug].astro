@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getNews } from '@/content';
+import NewsView from '@/views/NewsView.astro';
+
+export const getStaticPaths = (async () => {
+  const news = await getNews();
+  return news.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}) satisfies GetStaticPaths;
+
+const { item } = Astro.props;
+---
+
+<NewsView item={item} />

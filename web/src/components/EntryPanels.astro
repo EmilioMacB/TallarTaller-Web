@@ -24,11 +24,13 @@ const hasDrawings = drawings.length > 0;
 ---
 
 <div class="entry" data-entry data-view="text">
-  <section class="panel photos" aria-label={t('entry.photos')} tabindex="0">
-    {photos.map((item, index) => (
-      <PanelImage item={item} lang={lang} eager={index === 0} />
-    ))}
-  </section>
+  {photos.length > 0 && (
+    <section class="panel photos" aria-label={t('entry.photos')} tabindex="0">
+      {photos.map((item, index) => (
+        <PanelImage item={item} lang={lang} eager={index === 0} />
+      ))}
+    </section>
+  )}
 
   <section
     class="panel aside"
@@ -114,8 +116,10 @@ const hasDrawings = drawings.length > 0;
       container-type: size;
     }
 
-    /* Deja libre la línea de ES/EN (alto: --nav-step) más una línea de aire. */
+    /* Columna fija: el texto se queda a la derecha aunque no haya fotos (p. ej. una noticia).
+       Deja libre la línea de ES/EN (alto: --nav-step) más una línea de aire. */
     .aside {
+      grid-column: 2;
       margin-block-end: calc(2 * var(--nav-step));
     }
 

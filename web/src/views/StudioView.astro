@@ -1,0 +1,48 @@
+---
+/**
+ * Taller (DESIGN.md §4.6): nav con "Taller" activo y, en la columna derecha,
+ * el nombre en Ortica seguido de los párrafos alineados a la derecha.
+ */
+import RichText from '@/components/RichText.astro';
+import { getStudioPage, localize } from '@/content';
+import { getAlternates } from '@/i18n/routes';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const page = await getStudioPage();
+---
+
+<SiteLayout title={t('nav.studio')} alternates={getAlternates('studio')} section="studio">
+  <article class="studio">
+    <h1>{localize(page.title, lang)}</h1>
+    <RichText content={localize(page.body, lang)} />
+  </article>
+</SiteLayout>
+
+<style>
+  .studio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-paragraph);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-sublist);
+    letter-spacing: normal;
+  }
+
+  /* Escritorio: solo la columna derecha (la mitad del área de contenido, como el texto de la ficha). */
+  @media (min-width: 64rem) {
+    .studio {
+      inline-size: calc((100% - var(--col-gutter)) / 2);
+      margin-inline-start: auto;
+      text-align: end;
+    }
+  }
+</style>

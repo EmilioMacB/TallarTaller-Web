@@ -63,7 +63,9 @@ const menuId = 'site-menu';
       <SiteMenu id={menuId} lang={lang} current={section} inline={inlineNav} />
     </div>
 
+    <!-- Slot "foot": un pie propio de la página (p. ej. la ubicación en Contacto), justo encima de ES/EN. -->
     <div class="lang">
+      <slot name="foot" />
       <LanguageSwitcher lang={lang} alternates={head.alternates} />
     </div>
   </div>
@@ -116,6 +118,10 @@ const menuId = 'site-menu';
     grid-column: 2;
     grid-row: 3;
     align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    text-align: end;
   }
 
   main:focus {

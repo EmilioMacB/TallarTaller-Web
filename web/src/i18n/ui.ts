@@ -25,6 +25,7 @@ export const ui = {
     'entry.drawings': 'Planos',
     'entry.showDrawings': 'Ver planos',
     'entry.showText': 'Ver texto',
+    'contact.instagram': 'ig:',
   },
   en: {
     'splash.enter': 'Enter',
@@ -44,6 +45,7 @@ export const ui = {
     'entry.drawings': 'Drawings',
     'entry.showDrawings': 'View drawings',
     'entry.showText': 'View text',
+    'contact.instagram': 'ig:',
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

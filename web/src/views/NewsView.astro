@@ -1,0 +1,44 @@
+---
+/**
+ * Ficha de noticia (DESIGN.md §4.5): mismo esqueleto que la de proyecto. En la banda,
+ * título, fecha y (si la hay) ubicación. Compartida por /noticias/[slug] y /en/news/[slug].
+ */
+import EntryHeader from '@/components/EntryHeader.astro';
+import EntryPanels from '@/components/EntryPanels.astro';
+import EntryText from '@/components/EntryText.astro';
+import { formatDate, localize, type News } from '@/content';
+import { getAlternates } from '@/i18n/routes';
+import { getLangFromUrl } from '@/i18n/utils';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  item: News;
+}
+
+const { item } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const title = localize(item.title, lang);
+const summary = localize(item.summary, lang);
+const description = item.seoDescription ? localize(item.seoDescription, lang) : summary;
+const details = [formatDate(item.date, lang)];
+if (item.location) details.push(localize(item.location, lang));
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  image={item.cover.image}
+  alternates={getAlternates('news', item.slug)}
+  section="news"
+  fit
+>
+  <EntryHeader slot="band" title={title} details={details} />
+  <EntryPanels lang={lang} photos={item.photos} drawings={item.drawings}>
+    <EntryText
+      lang={lang}
+      summary={summary}
+      body={localize(item.body, lang)}
+      credits={item.credits}
+    />
+  </EntryPanels>
+</SiteLayout>
