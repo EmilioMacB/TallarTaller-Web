@@ -1,0 +1,60 @@
+---
+/**
+ * Botones "Texto / Planos" de la ficha (DESIGN.md §4.4 y §5). Celular: pestañas visibles.
+ * Escritorio: ocultos a la vista; el panel entero hace de disparador (EntryPanels) y
+ * estos siguen sirviendo para teclado y lectores de pantalla.
+ */
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div class="switch" role="group" aria-label={t('entry.view')}>
+  <button type="button" aria-pressed="true" data-show="text">
+    {t('entry.text')}
+  </button>
+  <button type="button" aria-pressed="false" data-show="drawings">
+    {t('entry.drawings')}
+  </button>
+</div>
+
+<style>
+  /* La misma voz que el selector ES/EN. */
+  .switch {
+    display: flex;
+    margin-block-end: var(--nav-step);
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-nav);
+  }
+
+  /* Sin JS los botones no harían nada: no se muestran. */
+  :global([data-entry]:not([data-ready])) .switch {
+    display: none;
+  }
+
+  button + button::before {
+    content: '\00a0/\00a0' / '';
+    font-weight: var(--fw-serif);
+  }
+
+  [aria-pressed='true'] {
+    font-weight: var(--fw-serif-active);
+  }
+
+  @media (min-width: 64rem) {
+    .switch {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

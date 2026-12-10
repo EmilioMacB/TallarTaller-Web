@@ -1,0 +1,138 @@
+---
+/**
+ * Cuerpo de una ficha (DESIGN.md §4.4 y §5), para proyectos y noticias.
+ * Escritorio: dos paneles con scroll propio; un clic en el derecho cambia Texto ↔ Planos.
+ * Celular: imágenes → pestañas Texto / Planos → texto, con el scroll normal de la página.
+ * El texto llega por el slot; las fotos y los planos, por props.
+ */
+import CursorLabel from '@/components/CursorLabel.astro';
+import PanelImage from '@/components/PanelImage.astro';
+import ViewSwitch from '@/components/ViewSwitch.astro';
+import type { GalleryImage } from '@/content';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  photos: GalleryImage[];
+  drawings: GalleryImage[];
+}
+
+const { lang, photos, drawings } = Astro.props;
+const t = useTranslations(lang);
+const hasDrawings = drawings.length > 0;
+---
+
+<div class="entry" data-entry data-view="text">
+  <section class="panel photos" aria-label={t('entry.photos')} tabindex="0">
+    {photos.map((item, index) => (
+      <PanelImage item={item} lang={lang} eager={index === 0} />
+    ))}
+  </section>
+
+  <section
+    class="panel aside"
+    aria-label={hasDrawings ? `${t('entry.text')} / ${t('entry.drawings')}` : t('entry.text')}
+    tabindex="0"
+    data-aside
+  >
+    {hasDrawings && <ViewSwitch lang={lang} />}
+    <div class="view" data-name="text">
+      <slot />
+    </div>
+    {hasDrawings && (
+      <>
+        <div class="view drawings" data-name="drawings">
+          {drawings.map((item) => (
+            <PanelImage item={item} lang={lang} />
+          ))}
+        </div>
+        <CursorLabel lang={lang} />
+      </>
+    )}
+  </section>
+</div>
+
+<script>
+  import { initEntryPanels } from '@/scripts/entry-panels';
+
+  initEntryPanels();
+</script>
+
+<style>
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--nav-step));
+  }
+
+  .photos,
+  .drawings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gutter);
+  }
+
+  /*
+   * Sin JS no hay cambio: se ven el texto y, debajo, los planos.
+   * Con JS (data-ready) solo se ve la vista elegida, con un fundido.
+   */
+  .entry[data-ready][data-view='text'] [data-name='drawings'],
+  .entry[data-ready][data-view='drawings'] [data-name='text'] {
+    display: none;
+  }
+
+  .entry:not([data-ready]) .drawings {
+    margin-block-start: calc(2 * var(--nav-step));
+  }
+
+  .entry[data-ready] .view {
+    animation: fade-in var(--duration-fade) ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Escritorio: dos columnas iguales, cada una con su scroll y sin barra visible. */
+  @media (min-width: 64rem) {
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gutter);
+      block-size: 100%;
+    }
+
+    .panel {
+      min-block-size: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      /* Las imágenes miden su alto máximo contra este panel (PanelImage: 100cqb). */
+      container-type: size;
+    }
+
+    /* Deja libre la línea de ES/EN (alto: --nav-step) más una línea de aire. */
+    .aside {
+      margin-block-end: calc(2 * var(--nav-step));
+    }
+
+    /* Los botones están ocultos a la vista: el foco del teclado se marca en el panel. */
+    .aside:has([data-show]:focus-visible) {
+      outline: 1px solid var(--color-text);
+    }
+
+    .entry[data-ready] .aside:has([data-show]) {
+      cursor: pointer;
+    }
+  }
+
+  /* Con mouse o trackpad, CursorLabel sustituye al cursor del sistema. */
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .entry[data-ready] .aside:has([data-show]) {
+      cursor: none;
+    }
+  }
+</style>

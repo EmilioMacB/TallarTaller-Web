@@ -1,0 +1,60 @@
+---
+/**
+ * Una imagen de ficha (foto o plano). En escritorio cabe entera en la caja del panel
+ * que la contiene: máx. el ancho de la columna y máx. el alto visible del panel.
+ * El panel debe declarar `container-type: size` (ver EntryPanels.astro).
+ */
+import { Image } from 'astro:assets';
+import { localize, type GalleryImage } from '@/content';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  item: GalleryImage;
+  lang: Lang;
+  /** Solo la primera imagen visible se carga de inmediato; el resto, al acercarse. */
+  eager?: boolean;
+}
+
+const { item, lang, eager = false } = Astro.props;
+const caption = item.caption ? localize(item.caption, lang) : undefined;
+---
+
+<figure>
+  <Image
+    src={item.image}
+    alt={localize(item.alt, lang)}
+    widths={[480, 800, 1200, 1600, 2000]}
+    sizes="(min-width: 64rem) 40vw, calc(100vw - 2.5rem)"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  figcaption {
+    align-self: start;
+    margin-block-start: 0.5em;
+    font-size: var(--fs-caption);
+  }
+
+  @media (min-width: 64rem) {
+    /* `cqb` = alto del contenedor (el panel). Con alto y ancho en auto, el navegador
+       respeta ambos máximos sin deformar la imagen; las verticales quedan centradas. */
+    img {
+      inline-size: auto;
+      max-block-size: 100cqb;
+    }
+
+    /* Con pie, la imagen cede el alto del pie para que los dos quepan en el panel. */
+    figure:has(figcaption) img {
+      max-block-size: calc(100cqb - 2lh);
+    }
+  }
+</style>

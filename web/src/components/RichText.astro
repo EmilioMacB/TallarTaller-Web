@@ -1,0 +1,26 @@
+---
+/** Párrafos de texto enriquecido simple (itálica y enlaces), ver `RichText` en content/types.ts. */
+import type { RichText } from '@/content';
+
+interface Props {
+  content: RichText;
+}
+
+const { content } = Astro.props;
+---
+
+{content.map((paragraph) => (
+  <p>
+    {paragraph.map(({ text, italic, href }) => {
+      const inner = italic ? <em>{text}</em> : text;
+      return href ? <a href={href}>{inner}</a> : inner;
+    })}
+  </p>
+))}
+
+<style>
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

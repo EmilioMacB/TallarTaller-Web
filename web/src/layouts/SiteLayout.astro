@@ -22,9 +22,11 @@ interface Props {
   section?: Section;
   /** En celular, la nav se queda en la página en vez de ir detrás del botón "Menú" (Inicio). */
   inlineNav?: boolean;
+  /** Escritorio: la página mide justo 100dvh y el contenido hace scroll por dentro (fichas). */
+  fit?: boolean;
 }
 
-const { section, inlineNav = false, ...head } = Astro.props;
+const { section, inlineNav = false, fit = false, ...head } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const homePath = getPath('home', lang);
@@ -35,13 +37,17 @@ const menuId = 'site-menu';
   <a class="skip visually-hidden" href="#main">
     {t('a11y.skip')}
   </a>
-  <div class="site">
+  <div class="site" data-fit={fit ? '' : undefined}>
     <header class="band">
       <a href={homePath} aria-current={getPathname(Astro.url) === homePath ? 'page' : undefined}>
         <Logo />
       </a>
-      <!-- Lado derecho de la banda: encabezado de la ficha (título, año, ubicación). -->
-      <slot name="band" />
+      <!-- Encabezado de la ficha (título, año, ubicación): a la derecha en escritorio, debajo del logo en celular. -->
+      {Astro.slots.has('band') && (
+        <div class="band-extra">
+          <slot name="band" />
+        </div>
+      )}
       {!inlineNav && (
         <button type="button" class="menu-open" popovertarget={menuId}>
           {t('nav.open')}
@@ -77,12 +83,18 @@ const menuId = 'site-menu';
     padding: var(--space-margin);
   }
 
+  /* Celular: logo | "Menú" en la primera línea; el encabezado de la ficha, debajo. */
   .band {
     grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: baseline;
-    gap: var(--space-gutter);
+    gap: var(--nav-step) var(--space-gutter);
+  }
+
+  .band-extra {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 
   .menu-open {
@@ -140,8 +152,20 @@ const menuId = 'site-menu';
     .band {
       grid-column: 1 / -1;
       grid-row: 1;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       block-size: var(--band-top);
+    }
+
+    /*
+     * Ficha (fit): la página no pasa de 100dvh. `minmax(0, 1fr)` evita que la fila
+     * crezca con el contenido (un `1fr` solo nunca baja del alto de lo que tiene dentro).
+     */
+    .site[data-fit] {
+      grid-template-rows: var(--content-top) minmax(0, 1fr);
+      block-size: 100dvh;
+      overflow: hidden;
     }
 
     .menu-open {

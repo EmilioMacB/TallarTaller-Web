@@ -1,0 +1,41 @@
+---
+/**
+ * Encabezado de una ficha (DESIGN.md §4.4): título en Ortica bold y debajo los datos
+ * (años, ubicación…) en sans. Va en la banda superior; sirve igual para noticias.
+ */
+interface Props {
+  title: string;
+  /** Una línea por dato, en orden: p. ej. ["2023-2024", "Guadalajara, México."]. */
+  details: string[];
+}
+
+const { title, details } = Astro.props;
+---
+
+<hgroup>
+  <h1>{title}</h1>
+  {details.map((line) => (
+    <p>{line}</p>
+  ))}
+</hgroup>
+
+<style>
+  hgroup {
+    font-size: var(--fs-meta);
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif-active);
+    font-size: var(--fs-title);
+    line-height: var(--lh-tight);
+    letter-spacing: normal;
+  }
+
+  /* Escritorio: arriba a la derecha de la banda. */
+  @media (min-width: 64rem) {
+    hgroup {
+      text-align: end;
+    }
+  }
+</style>

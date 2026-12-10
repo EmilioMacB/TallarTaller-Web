@@ -19,6 +19,12 @@ export const ui = {
     'nav.close': 'Cerrar',
     'lang.label': 'Idioma',
     'a11y.skip': 'Saltar al contenido',
+    'entry.photos': 'Fotografías',
+    'entry.view': 'Ver',
+    'entry.text': 'Texto',
+    'entry.drawings': 'Planos',
+    'entry.showDrawings': 'Ver planos',
+    'entry.showText': 'Ver texto',
   },
   en: {
     'splash.enter': 'Enter',
@@ -32,6 +38,12 @@ export const ui = {
     'nav.close': 'Close',
     'lang.label': 'Language',
     'a11y.skip': 'Skip to content',
+    'entry.photos': 'Photographs',
+    'entry.view': 'View',
+    'entry.text': 'Text',
+    'entry.drawings': 'Drawings',
+    'entry.showDrawings': 'View drawings',
+    'entry.showText': 'View text',
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

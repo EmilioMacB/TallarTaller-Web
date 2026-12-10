@@ -1,0 +1,70 @@
+---
+/**
+ * Texto de una ficha (DESIGN.md §4.4): entrada (resumen), párrafos y créditos
+ * con la etiqueta en itálica y los nombres debajo.
+ */
+import RichText from '@/components/RichText.astro';
+import { localize, type Credit, type RichText as RichTextContent } from '@/content';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  summary: string;
+  body: RichTextContent;
+  credits: Credit[];
+}
+
+const { lang, summary, body, credits } = Astro.props;
+---
+
+<div class="text">
+  <p class="summary">{summary}</p>
+  <RichText content={body} />
+  {credits.length > 0 && (
+    <dl>
+      {credits.map(({ role, names }) => (
+        <div>
+          <dt>{localize(role, lang)}:</dt>
+          <dd>{names}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</div>
+
+<style>
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-paragraph);
+    /* Respeta las divisiones silábicas del idioma de la página (<html lang>). */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  /* La entrada va separada del cuerpo por una línea en blanco extra. */
+  .summary {
+    margin-block-end: var(--space-paragraph);
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-paragraph);
+    margin-block-start: var(--space-paragraph);
+  }
+
+  dt {
+    font-style: italic;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .text {
+      text-align: end;
+    }
+  }
+</style>

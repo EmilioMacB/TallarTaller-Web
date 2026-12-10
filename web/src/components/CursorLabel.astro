@@ -1,0 +1,54 @@
+---
+/**
+ * Etiqueta que sustituye al cursor sobre el panel derecho de la ficha (DESIGN.md §4.4):
+ * "Ver planos" o "Ver texto". La mueve `scripts/entry-panels.ts`; solo existe con
+ * mouse o trackpad. Decorativa: los botones de ViewSwitch dicen lo mismo a los lectores.
+ */
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<span
+  class="cursor"
+  aria-hidden="true"
+  data-cursor
+  data-label-text={t('entry.showText')}
+  data-label-drawings={t('entry.showDrawings')}
+>
+  {t('entry.showDrawings')}
+</span>
+
+<style>
+  .cursor {
+    display: none;
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .cursor {
+      display: block;
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 1;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-weight: var(--fw-serif);
+      font-size: var(--fs-sublist);
+      letter-spacing: normal;
+      /* Fondo blanco: no se ve sobre el blanco, pero la separa del texto que tapa. */
+      padding: 0.1em 0.3em;
+      background: var(--color-bg);
+      visibility: hidden;
+    }
+
+    .cursor[data-visible] {
+      visibility: visible;
+    }
+  }
+</style>
