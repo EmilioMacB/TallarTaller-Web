@@ -75,6 +75,8 @@ Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del conten
 - **Sección sin lista** (Taller, Contacto): las cuatro se quedan abajo y la activa va en **bold**.
 - Lista: tamaño sublist, prefijo `+ `, formato de proyecto `+ 018 / Metiche Lab.` (número de 3 dígitos). El elemento activo va en **bold**. Paso entre elementos ≈ 24–28 px.
 - Implementación: enlaces normales (no requieren JS). Flex en columna con un separador `flex: 1` después de la lista abierta.
+- Lista larga: solo la lista abierta hace scroll (sin barra visible); las secciones de arriba y de abajo se quedan fijas. El elemento activo siempre queda a la vista.
+- Animación entre páginas (View Transitions): las secciones se deslizan a su lugar nuevo y la lista aparece con un fundido; sin animación con movimiento reducido o en navegadores sin soporte.
 
 ### 4.4 Ficha de proyecto `/proyectos/[slug]` (págs. 4–5)
 

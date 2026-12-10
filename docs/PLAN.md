@@ -1,6 +1,6 @@
 # PLAN.md — Hoja de ruta
 
-Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.7c, luego 2.7b).**
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.7b).**
 Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
 
 ---
@@ -31,6 +31,7 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 
 - [x] 2.1 `content/types.ts` + `content/mock.ts` (12 proyectos en el menú, ficha completa de Metiche Lab, 1 noticia) + `content/index.ts`
 - [~] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset ✅; comparar Figtree y Nunito Sans contra Avenir ✅ (Figtree); `tokens.css` + `global.css` ✅; **falta:** logo SVG con texto en trazos (Avenir + Ortica) y el `OFL.txt` oficial de Ortica
+  - Logo: en `_privado/logo/` solo hay PNG cuadrados de 2254 px (formato Instagram), no aptos para la web. Pedidos al hermano en SVG/PDF, recortados, con texto en contornos y el monograma "TT" aparte. Al llegar: comparar lado a lado contra el texto actual (1440 y 390 px) y cambiar solo el interior de `web/src/components/Logo.astro`.
 - [x] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
 - [x] 2.4 Portada `/` (con expiración, DESIGN.md §4.1) e `/inicio`; `Logo.astro` con placeholder
 - [x] 2.5 Nav en acordeón (estados de DESIGN.md §4.3) + su versión celular: botón "Menú" y nav a pantalla completa (§5)
@@ -40,7 +41,8 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [x] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
   - `/proyectos` y `/noticias` (+ EN) como páginas de sección (acordeón abierto, centro en blanco; en celular la nav en la página, como Inicio). `NewsView`, `StudioView`, `ContactView`.
   - Pendiente con contenido real: `News.externalUrl` y `relatedProject` existen en el modelo pero la ficha aún no los muestra (definir con el cliente dónde van).
-- [ ] 2.7c Nav: animación del acordeón y scroll de la lista
+- [x] 2.7c Nav: animación del acordeón y scroll de la lista
+  - Hecho: `@view-transition` en `global.css`, nombres por sección en `SiteNav`, nav `sticky` en escritorio, scroll guardado en `sessionStorage`. 12 proyectos de relleno (036–051) en `mock.ts`, marcados para quitar con contenido real. **Falta:** que el usuario pruebe el ritmo de la animación en Chrome/Safari reales.
   - Animación entre páginas con View Transitions nativas (`@view-transition { navigation: auto }` + `view-transition-name` por sección; sin dependencias ni router de Astro). Las secciones se deslizan a su lugar y la lista aparece; sin animación en navegadores sin soporte y con `prefers-reduced-motion`.
   - Solo la lista abierta hace scroll (sin barra visible); las secciones de abajo se quedan fijas. JS mínimo para llevar a la vista el elemento activo si está abajo.
   - Para probar: proyectos de ejemplo extra en `mock.ts` (solo mock). **Los números se quedan como los del taller** (016, 018…): no son consecutivos a propósito (decisión del usuario, 2026-12-09).
@@ -88,6 +90,7 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [ ] Decisión final sobre Avenir (licencia web o alternativa)
 - [ ] Carga del contenido real
 - [ ] Detalles finos "premium" sin saturar (pedido del usuario, 2026-12-09): transiciones entre páginas, hovers y animaciones sutiles que refuercen la identidad de Tallar Taller sin robar atención; respetar `prefers-reduced-motion`. Proponer opciones y validarlas con el cliente antes de implementarlas.
+  - **Retomar la animación del acordeón (2.7c)**: al usuario no le termina de parecer _smooth_; el paso a bold se nota como un brinco. Ideas a probar lado a lado: fundir el peso (regular → bold) sin estirar la foto, en vez del cambio instantáneo; que la lista se deslice junto con su título en lugar de aparecer después; probar otra duración y curva (`--duration-nav`, `--ease-nav`). Ver ARQUITECTURA.md §View Transitions.
 - [ ] `docs/GUIA-ADMIN.md` + capacitación al hermano
 
 ---
@@ -101,3 +104,5 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - ~~2.6: el selector ES/EN (abajo a la derecha, en la fila de contenido) puede encimarse con el panel de texto de la ficha; reservarle espacio al final del panel.~~ Hecho: el panel derecho termina `2 × --nav-step` antes del fondo.
 - 2.10: confirmar con la maqueta el tamaño del pie de la portada (hoy `--fs-nav`) y la alineación de base entre la nav y ES/EN.
 - Confirmar con el cliente: en celular, `/inicio` muestra la nav en la página (sin botón "Menú").
+- Fase 5/7: medir en el sitio publicado cuánto tarda en empezar la animación de la nav (en local la página nueva está lista en ~50–90 ms). Si se nota la espera, precargar con Speculation Rules nativas (`<script type="speculationrules">`, sin dependencias); ojo: el script de scroll de `SiteNav` tendría que leer `sessionStorage` al activarse la página (`pagereveal`), no al precargarla.
+- Preguntar al cliente dónde se usa la variante "Taller de Arquitectura" del logo (no aparece en la maqueta). `_privado/logo/TT_Tallar Taller_Texto (1).png` parece duplicado del archivo sin "(1)".

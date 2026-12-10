@@ -2,39 +2,38 @@
 
 ## Fase actual
 
-Fase 2 — Maquetación con contenido de ejemplo · 2.7 hecho → siguiente: 2.7c (animación y scroll de la nav), luego 2.7b (Índice)
+Fase 2 — Maquetación con contenido de ejemplo · 2.7c hecho → siguiente: 2.7b (Índice), o el logo (2.2) si ya llegaron los SVG
 
 ## Hecho en la última sesión
 
-- Páginas de sección `/proyectos`, `/noticias` (+ `/en/projects`, `/en/news`): `web/src/pages/{proyectos,noticias}/index.astro` → `web/src/views/SectionView.astro` (acordeón abierto, centro en blanco, `inlineNav` en celular).
-- Ficha de noticia `/noticias/[slug]` (+ `/en/news/[slug]`) → `web/src/views/NewsView.astro`: reusa `EntryHeader` (título, fecha con `formatDate`, ubicación), `EntryPanels` y `EntryText`.
-- `web/src/components/EntryPanels.astro`: sin fotos no pinta el panel izquierdo; el panel de texto fijo en `grid-column: 2`.
-- Taller `/taller` (+ `/en/studio`) → `web/src/views/StudioView.astro` (`getStudioPage()`, columna derecha).
-- Contacto `/contacto` (+ `/en/contact`) → `web/src/views/ContactView.astro`: correo e Instagram centrados en la ventana (capa `fixed` con `pointer-events: none`); ubicación en el nuevo slot `foot` de `web/src/layouts/SiteLayout.astro`, encima de ES/EN.
-- `web/src/i18n/ui.ts`: clave `contact.instagram` ("ig:").
-- Docs: ARQUITECTURA.md §3d (noticia) y §3e nueva (sección, Taller, Contacto, slot `foot`) + fila de depuración; DECISIONS.md (4 filas); PLAN.md (2.7 ✓, 2.7c nueva).
+- **Animación del acordeón** con View Transitions nativas entre documentos: `@view-transition` (dentro de `prefers-reduced-motion: no-preference`) y reglas `::view-transition-*` en `web/src/styles/global.css`; tokens `--duration-nav` (500 ms) y `--ease-nav` en `web/src/styles/tokens.css`.
+- `web/src/components/SiteNav.astro`: `view-transition-name` por sección (`nav-projects`…) y por lista (`nav-list-projects`/`-news`), clases `nav-section` / `nav-list`. Títulos y listas presentes en ambas páginas muestran solo la foto nueva (sin fantasma regular/bold ni estiramiento); la lista que aparece entra al ~65 % del movimiento.
+- **Scroll solo de la lista abierta** (sin barra): `.sections` alto 100 %, `.open` encogible, `.entries` con `overflow-y: auto`. Escritorio: `.nav` en `web/src/layouts/SiteLayout.astro` es `sticky` con alto fijo; celular: `.menu-nav` con `min-block-size: 0` en `web/src/components/SiteMenu.astro`.
+- `<script is:inline>` en `SiteNav.astro`: guarda/restaura el scroll de la lista en `sessionStorage` (`nav-scroll-<sección>`), lleva el activo a la vista, repite tras `document.fonts.ready` y al abrir el menú celular.
+- `web/src/content/mock.ts`: `stub()` acepta `photoFrom`; 12 proyectos de relleno (036–051) para probar la lista larga, marcados para quitar.
+- Docs: ARQUITECTURA.md (scroll de la lista, §View Transitions, 3 filas de depuración, fila de capturas corregida), DECISIONS.md (3 filas), DESIGN.md §4.3, PLAN.md (2.7c ✓; retomar suavidad de la animación en Fase 7; nota de Speculation Rules para Fase 5/7; estado del logo).
 
 ## Estado de verificación
 
-- pnpm check: ✅ (0 errores, 0 warnings, 0 hints; Prettier limpio) · pnpm build: ✅ (42 páginas) · capturas revisadas a 1440 px (secciones, noticia con y sin fotos, Taller, Contacto) y 390 px (noticias, ficha de noticia, Taller, Contacto), comparadas con las págs. 6–9 de la maqueta.
+- pnpm check: ✅ (0 errores, 0 warnings, 0 hints) · pnpm build: ✅ (66 páginas) · capturas a 1440 px y 390 px (menú celular y `/proyectos` en página) + cuadros de la transición en cámara lenta (CDP `Animation.setPlaybackRate`).
 
 ## Siguiente paso (exacto)
 
-1. **2.7c** (detalle en PLAN.md): animación del acordeón entre páginas con View Transitions nativas de CSS en `web/src/styles/global.css` + `view-transition-name` por sección en `web/src/components/SiteNav.astro`. Sin `<ClientRouter />` ni dependencias; respetar `prefers-reduced-motion`.
-2. Scroll solo de la lista abierta en `SiteNav.astro` / `SiteMenu.astro` (secciones de abajo fijas, sin barra visible) + JS mínimo para llevar el elemento activo a la vista.
-3. Para probarlo, agregar proyectos de ejemplo en `web/src/content/mock.ts` (con `stub()`), **sin renumerar** los existentes.
-4. Capturas a 1440 y 390 px (y probar la animación en Chrome; en Firefox debe navegar sin animación).
+1. Si ya están los SVG del logo en `_privado/logo/`: comparar contra el texto actual (capturas a 1440/390 de portada, banda y menú celular) y, si gana, cambiar solo el interior de `web/src/components/Logo.astro` (SVG en `web/src/assets/`).
+2. **2.7b Índice** (DESIGN.md §4.4b): `web/src/pages/proyectos/indice.astro` (+ ruta EN) y `components/ProjectIndex*.astro`, detrás de `features.projectIndex` (`web/src/config.ts`). Hoy el enlace "Índice" ya sale en la nav y da 404.
+3. Capturas a 1440 y 390 px.
 
 ## Preguntas abiertas / bloqueos
 
-- Validar con el cliente: en celular, `/inicio`, `/proyectos` y `/noticias` muestran la nav en la página; encabezado de ficha en celular a la izquierda; paneles sin barra de scroll; textos del cursor.
-- Noticias: `externalUrl` y `relatedProject` existen en el modelo pero la ficha no los muestra; definir con el cliente dónde van.
-- `OFL.txt` oficial de Ortica, logo final (SVG en trazos) y fotos reales siguen pendientes.
+- Logo: solo llegaron PNG cuadrados de 2254 px; el usuario los pidió en SVG/PDF (recortados, texto en contornos, monograma "TT" aparte). ¿Dónde se usa la variante "Taller de Arquitectura"?
+- Animación de la nav: al usuario no le termina de parecer _smooth_ (el paso a bold se nota). Se pospuso a la Fase 7 con ideas en PLAN.md.
+- Validar con el cliente: nav en la página en celular (`/inicio`, `/proyectos`, `/noticias`); encabezado de ficha en celular; paneles sin barra; textos del cursor.
+- Noticias: `externalUrl` y `relatedProject` sin lugar en la ficha. `OFL.txt` de Ortica y fotos reales pendientes.
 
 ## Contexto útil (no obvio en el código)
 
-- **Números de proyecto**: 016, 018, 022… son la numeración real del taller (maqueta); no son consecutivos a propósito. No renumerar.
-- **No apagar el servidor del usuario**: si `pnpm astro dev --background` dice "already running", es su `pnpm dev`; usarlo y no correr `astro dev stop`.
-- **Capturas**: script CDP sin dependencias en el scratchpad (se borra entre sesiones; reescribirlo): Chrome headless con `--remote-debugging-port`, `WebSocket` nativo de Node 24, `Emulation.setDeviceMetricsOverride` (390 px funciona así, sin iframe), `Page.captureScreenshot`. La pastilla oscura abajo al centro es la barra de dev de Astro.
-- **Ver páginas de la maqueta** sin poppler: script Swift con PDFKit (`page.thumbnail` → PNG) en el scratchpad.
+- **Números de proyecto** (016, 018…) son la numeración real del taller; no renumerar. El relleno usa números libres (036+).
+- **No apagar el servidor del usuario**: si `pnpm astro dev --background` dice "already running", usarlo sin `astro dev stop`.
+- **Capturas**: script CDP sin dependencias en el scratchpad (se borra; reescribirlo): Chrome headless + `WebSocket` de Node, `Emulation.setDeviceMetricsOverride` (390 px con `mobile: true`), `Page.captureScreenshot`. Para ver una View Transition: `Animation.enable` + `Animation.setPlaybackRate(0.1)` antes de navegar y capturar varios cuadros tras el clic.
+- La carga de la página nueva no es el cuello de botella de la animación (~50–90 ms en dev y en build local).
 - Con `build.format: 'file'`, comparar rutas siempre con `getPathname(Astro.url)`.
