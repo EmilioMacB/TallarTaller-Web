@@ -1,6 +1,6 @@
 # PLAN.md — Hoja de ruta
 
-Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada).**
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.6).**
 Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
 
 ---
@@ -33,10 +33,12 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - [~] 2.2 Fuentes: Ortica `.otf` (de `_privado/fuentes/`) → `.woff2` con subset ✅; comparar Figtree y Nunito Sans contra Avenir ✅ (Figtree); `tokens.css` + `global.css` ✅; **falta:** logo SVG con texto en trazos (Avenir + Ortica) y el `OFL.txt` oficial de Ortica
 - [x] 2.3 Layouts: `BaseLayout` (head, SEO base, idioma) y `SiteLayout` (logo, nav, banda superior, pie)
 - [x] 2.4 Portada `/` (con expiración, DESIGN.md §4.1) e `/inicio`; `Logo.astro` con placeholder
-- [ ] 2.5 Nav en acordeón (estados de DESIGN.md §4.3) + su versión celular: botón "Menú" y nav a pantalla completa (§5)
+- [x] 2.5 Nav en acordeón (estados de DESIGN.md §4.3) + su versión celular: botón "Menú" y nav a pantalla completa (§5)
 - **Desde 2.5, cada subfase se revisa también a 390 px** (captura móvil además de 1440 px); 2.9 queda como repaso final.
 - [ ] 2.6 Ficha de proyecto: dos paneles con scroll independiente + cambio Texto/Planos en el panel derecho + cursor-etiqueta (§4.4)
+  - En celular la banda ya tiene logo + "Menú": decidir dónde va el `slot="band"` (título/año/ubicación), probablemente al inicio del `<main>` (§5).
 - [ ] 2.7 Noticias (lista + ficha con el mismo componente), Taller, Contacto
+  - Crear también `/proyectos` y `/noticias` (+ EN) como páginas de sección: acordeón abierto y centro en blanco (hoy los enlaces de la nav dan 404).
 - [ ] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
 - [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
 - [ ] 2.9 Celular (DESIGN.md §5)
@@ -92,3 +94,4 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
 - Fotos y planos reales de Metiche Lab: por ahora se usan imágenes temporales.
 - 2.6: el selector ES/EN (abajo a la derecha, en la fila de contenido) puede encimarse con el panel de texto de la ficha; reservarle espacio al final del panel.
 - 2.10: confirmar con la maqueta el tamaño del pie de la portada (hoy `--fs-nav`) y la alineación de base entre la nav y ES/EN.
+- Confirmar con el cliente: en celular, `/inicio` muestra la nav en la página (sin botón "Menú").

@@ -2,38 +2,39 @@
 
 ## Fase actual
 
-Fase 2 — Maquetación con contenido de ejemplo · 2.3 y 2.4 hechos → siguiente: 2.5 (con repaso móvil previo)
+Fase 2 — Maquetación con contenido de ejemplo · 2.5 hecho → siguiente: 2.6 (ficha de proyecto)
 
 ## Hecho en la última sesión
 
-- `web/src/layouts/BaseLayout.astro`: SEO base desde `getSiteSettings()` (título `Página · Tallar Taller`, description, canonical, `hreflang` es/en/x-default, Open Graph con imagen 1200×630 vía `getImage`, `twitter:card`). Prop obligatoria `alternates`; `slot="head"`.
-- `web/src/layouts/SiteLayout.astro`: retícula interna (banda superior con logo → `/inicio`, `slot="band"` para el encabezado de la ficha, nav abajo izquierda, ES/EN abajo derecha, enlace "Saltar al contenido"). Celular: una columna provisional.
-- Componentes: `Logo.astro` (placeholder "Tallar" Figtree + "Taller" Ortica; tamaños `logo`/`display`), `SiteNav.astro` (4 secciones, estado cerrado; `aria-current` "page"/"true"), `LanguageSwitcher.astro`.
-- Vistas compartidas ES/EN en `web/src/views/` (`SplashView`, `HomeView`); `pages/` solo las invoca: `/`, `/en`, `/inicio`, `/en/home`.
-- Portada con expiración: script `is:inline` en el `<head>` redirige a Inicio si `tt:splashSeenAt` tiene menos de `config.splash.ttlHours`; "Entrar" guarda la hora.
-- `i18n/routes.ts`: `Alternates` + `getAlternates()`. `i18n/utils.ts`: `getPathname()`. `i18n/ui.ts`: claves `nav.label`, `lang.label`, `a11y.skip`; se quitaron `site.tagline/location` (ahora salen de `getSiteSettings()`).
-- `tokens.css`: `--col-nav`/`--col-gutter` en `vw`; nuevo `--splash-gap`.
-- Docs: ARQUITECTURA.md (§2, §3 con flujo página→vista→layouts, slots, portada; depuración), DECISIONS.md (3 filas), PLAN.md (2.3–2.4 ✓; 2.5 incluye nav celular; revisión a 390 px en cada subfase).
+- Repaso móvil (390 px): pie de la portada en celular = lema y ubicación en dos líneas seguidas, ES/EN a la derecha de la ubicación (`web/src/views/SplashView.astro`, retícula + `display: contents`). En `/inicio`, ES/EN va abajo a la derecha alineado con "Contacto".
+- `web/src/components/SiteNav.astro`: acordeón (DESIGN.md §4.3). Lista de Proyectos ("Índice" si `features.projectIndex` + "+ 016 / Atelier Metiche"…) o de Noticias. La ficha activa se marca por `href === getPathname(Astro.url)`. Las dos zonas salen de `margin-block-start: auto` en la sección siguiente a la abierta (clase `.bottom`).
+- `web/src/components/SiteMenu.astro` (nuevo): contenedor de la nav. En escritorio es la columna izquierda; en celular, un `<div popover>` a pantalla completa con logo + "Cerrar". Script mínimo con `matchMedia` que lo cierra si la ventana pasa a escritorio.
+- `web/src/layouts/SiteLayout.astro`: botón "Menú" (`popovertarget="site-menu"`) en la banda, solo en celular. Prop `inlineNav` deja la nav en la página. En celular la retícula es banda / main / (nav | ES/EN). En escritorio la nav estira toda la fila 2 (`min-block-size: 0`).
+- `web/src/views/HomeView.astro`: usa `inlineNav` (en celular, Inicio no lleva botón "Menú").
+- `web/src/i18n/ui.ts`: claves `nav.open` (Menú/Menu) y `nav.close` (Cerrar/Close).
+- Docs: ARQUITECTURA.md (mapa, sección de acordeón/menú y 2 filas de depuración), DECISIONS.md (popover; nav en página en Inicio celular) y PLAN.md (2.5 ✓ y notas para 2.6 y 2.7).
 
 ## Estado de verificación
 
-- pnpm check: ✅ (0 errores, 0 warnings, 0 hints; Prettier limpio) · pnpm build: ✅ (4 páginas) · capturas 1440 px de `/`, `/en`, `/inicio` y 390 px de `/inicio` revisadas contra DESIGN.md.
+- pnpm check: ✅ (0 errores, 0 warnings, 0 hints; Prettier limpio) · pnpm build: ✅ (4 páginas) · capturas revisadas contra DESIGN.md: 1440 px (Inicio, Proyectos abierto con ficha activa, Noticias abierto, Taller) y 390 px (portada, Inicio, ficha con menú cerrado y abierto). Las de estados se hicieron con páginas temporales, ya borradas.
 
 ## Siguiente paso (exacto)
 
-1. Repaso móvil (390 px) de la portada e `/inicio`: aire, tamaños, orden; ajustar en `SplashView.astro`, `SiteLayout.astro` y `tokens.css` (bloque base = celular). Referencia: DESIGN.md §5.
-2. **2.5** Nav en acordeón (DESIGN.md §4.3) en `SiteNav.astro` + versión celular (botón "Menú" a la derecha, nav a pantalla completa, §5). La nav de escritorio ya ocupa la fila 2 de la retícula; el acordeón necesitará que estire a toda la altura (hoy `align-self: end`).
-3. Capturas a 1440 y 390 px con Chrome headless (`--headless=new --user-data-dir=<scratchpad> --window-size=… --screenshot=…`).
+1. **2.6** Ficha de proyecto `/proyectos/[slug]` y `/en/projects/[slug]` (DESIGN.md §4.4): vista compartida en `web/src/views/`, `getStaticPaths` con `getProjects()`, `SiteLayout` con `section="projects"` y `slot="band"` (título, años, ubicación).
+2. Dos paneles con scroll independiente (página de `100dvh`), cambio Texto/Planos en el panel derecho con `<button aria-pressed>` y cursor-etiqueta "Ver planos".
+3. Celular (§5): encabezado → imágenes → pestañas Texto/Planos. Decidir dónde va el `slot="band"` en celular (la banda ya tiene logo + "Menú"); probablemente al inicio de `<main>`.
+4. Reservar espacio para ES/EN al final del panel de texto (pendiente en PLAN.md).
+5. Capturas a 1440 y 390 px.
 
 ## Preguntas abiertas / bloqueos
 
-- `OFL.txt` oficial de Ortica: la primera línea de `web/public/fonts/OFL-ortica.txt` es provisional.
-- Logo final (SVG en trazos) y fotos reales siguen pendientes.
+- Confirmar con el cliente: en celular, `/inicio` muestra la nav en la página en vez de esconderla tras "Menú" (DECISIONS.md).
+- `OFL.txt` oficial de Ortica (la primera línea de `web/public/fonts/OFL-ortica.txt` es provisional). Logo final (SVG en trazos) y fotos reales siguen pendientes.
 
 ## Contexto útil (no obvio en el código)
 
-- Con `build.format: 'file'`, en el build `Astro.url.pathname` trae `.html` (`/en.html`). Comparar siempre con `getPathname(Astro.url)`.
-- Astro compacta el HTML: un salto de línea entre elementos en línea desaparece (por eso el logo tiene los dos spans en una línea).
-- Para volver a ver la portada en dev: borrar `tt:splashSeenAt` en Local Storage.
-- La píldora oscura abajo al centro en dev es la toolbar de Astro, no parte del sitio.
-- Pendientes en PLAN.md: posible choque ES/EN con el panel de texto (2.6) y tamaño del pie de la portada (2.10).
+- **Capturas de celular**: Chrome headless no baja de ~500 px de ancho; a 390 px la página se maqueta a 500 y se recorta. Cargarla en un `<iframe width="390">` desde un HTML local (`--window-size=500,844`). Para ver el menú abierto: `document.getElementById('site-menu').showPopover()`.
+- `/proyectos`, `/noticias`, `/taller` y `/contacto` aún no existen: los enlaces de la nav dan 404 (las páginas de sección se crean en 2.7, ver PLAN.md).
+- Con `build.format: 'file'`, en el build `Astro.url.pathname` trae `.html`: comparar siempre con `getPathname(Astro.url)`.
+- El popover cerrado tiene `display: none` del navegador; por eso en `SiteMenu` el `display` del celular solo se fija en `:popover-open`.
+- Para volver a ver la portada en dev: borrar `tt:splashSeenAt` en Local Storage. La píldora oscura abajo en dev es la toolbar de Astro.
