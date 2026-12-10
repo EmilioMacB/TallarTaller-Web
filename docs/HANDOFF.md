@@ -2,39 +2,38 @@
 
 ## Fase actual
 
-Fase 2 — Maquetación con contenido de ejemplo · 2.5 hecho → siguiente: 2.6 (ficha de proyecto)
+Fase 2 — Maquetación con contenido de ejemplo · 2.6 hecho → siguiente: 2.7 (Noticias, Taller, Contacto, páginas de sección)
 
 ## Hecho en la última sesión
 
-- Repaso móvil (390 px): pie de la portada en celular = lema y ubicación en dos líneas seguidas, ES/EN a la derecha de la ubicación (`web/src/views/SplashView.astro`, retícula + `display: contents`). En `/inicio`, ES/EN va abajo a la derecha alineado con "Contacto".
-- `web/src/components/SiteNav.astro`: acordeón (DESIGN.md §4.3). Lista de Proyectos ("Índice" si `features.projectIndex` + "+ 016 / Atelier Metiche"…) o de Noticias. La ficha activa se marca por `href === getPathname(Astro.url)`. Las dos zonas salen de `margin-block-start: auto` en la sección siguiente a la abierta (clase `.bottom`).
-- `web/src/components/SiteMenu.astro` (nuevo): contenedor de la nav. En escritorio es la columna izquierda; en celular, un `<div popover>` a pantalla completa con logo + "Cerrar". Script mínimo con `matchMedia` que lo cierra si la ventana pasa a escritorio.
-- `web/src/layouts/SiteLayout.astro`: botón "Menú" (`popovertarget="site-menu"`) en la banda, solo en celular. Prop `inlineNav` deja la nav en la página. En celular la retícula es banda / main / (nav | ES/EN). En escritorio la nav estira toda la fila 2 (`min-block-size: 0`).
-- `web/src/views/HomeView.astro`: usa `inlineNav` (en celular, Inicio no lleva botón "Menú").
-- `web/src/i18n/ui.ts`: claves `nav.open` (Menú/Menu) y `nav.close` (Cerrar/Close).
-- Docs: ARQUITECTURA.md (mapa, sección de acordeón/menú y 2 filas de depuración), DECISIONS.md (popover; nav en página en Inicio celular) y PLAN.md (2.5 ✓ y notas para 2.6 y 2.7).
+- Ficha de proyecto `/proyectos/[slug]` y `/en/projects/[slug]` (`web/src/pages/proyectos/[slug].astro`, `web/src/pages/en/projects/[slug].astro`, `getStaticPaths` con `getProjects()`) → vista `web/src/views/ProjectView.astro`.
+- Componentes de ficha reutilizables para noticias: `EntryHeader` (título/años/ubicación, va en `slot="band"`), `EntryPanels` (dos paneles), `EntryText` (entrada, párrafos, créditos), `RichText`, `PanelImage` (imagen que cabe en el panel vía `100cqb`), `ViewSwitch` (botones Texto/Planos con `aria-pressed`), `CursorLabel` (etiqueta "Ver planos"/"Ver texto"). Todos en `web/src/components/`.
+- `web/src/scripts/entry-panels.ts`: único JS; cambio de vista (`data-view` en `[data-entry]`), clic en el panel derecho en escritorio, cursor-etiqueta con `transform`. Marca `data-ready`; sin JS se ven texto y planos seguidos.
+- `web/src/layouts/SiteLayout.astro`: prop `fit` (escritorio: página de `100dvh`, fila `minmax(0, 1fr)`); el slot `band` va envuelto en `.band-extra`: a la derecha en escritorio, segunda línea de la banda en celular.
+- `web/src/i18n/ui.ts`: claves `entry.*` (Fotografías, Ver, Texto, Planos, Ver planos, Ver texto).
+- Panel de texto termina `2 × --nav-step` antes del fondo para no encimarse con ES/EN (pendiente de PLAN.md resuelto).
+- Docs: ARQUITECTURA.md §3d (ficha) + 3 filas de depuración; DECISIONS.md (2 botones aria-pressed, encabezado en celular, sin barra de scroll); PLAN.md (2.6 ✓, detalles "premium" anotados en Fase 7).
 
 ## Estado de verificación
 
-- pnpm check: ✅ (0 errores, 0 warnings, 0 hints; Prettier limpio) · pnpm build: ✅ (4 páginas) · capturas revisadas contra DESIGN.md: 1440 px (Inicio, Proyectos abierto con ficha activa, Noticias abierto, Taller) y 390 px (portada, Inicio, ficha con menú cerrado y abierto). Las de estados se hicieron con páginas temporales, ya borradas.
+- pnpm check: ✅ (0 errores, 0 warnings, 0 hints; Prettier limpio) · pnpm build: ✅ (28 páginas) · capturas revisadas: 1440 px (texto, planos tras clic, cursor-etiqueta, EN) y 390 px (texto y planos).
 
 ## Siguiente paso (exacto)
 
-1. **2.6** Ficha de proyecto `/proyectos/[slug]` y `/en/projects/[slug]` (DESIGN.md §4.4): vista compartida en `web/src/views/`, `getStaticPaths` con `getProjects()`, `SiteLayout` con `section="projects"` y `slot="band"` (título, años, ubicación).
-2. Dos paneles con scroll independiente (página de `100dvh`), cambio Texto/Planos en el panel derecho con `<button aria-pressed>` y cursor-etiqueta "Ver planos".
-3. Celular (§5): encabezado → imágenes → pestañas Texto/Planos. Decidir dónde va el `slot="band"` en celular (la banda ya tiene logo + "Menú"); probablemente al inicio de `<main>`.
-4. Reservar espacio para ES/EN al final del panel de texto (pendiente en PLAN.md).
-5. Capturas a 1440 y 390 px.
+1. **2.7** Páginas de sección `/proyectos`, `/noticias` (+ `/en/projects`, `/en/news`): `SiteLayout` con `section` y centro en blanco (hoy dan 404 desde la nav).
+2. Ficha de noticia `/noticias/[slug]` (+ EN) reutilizando `EntryHeader` + `EntryPanels` + `EntryText` (detalles: fecha con `formatDate`, ubicación). Crear `NewsView.astro`.
+3. Taller `/taller` (DESIGN.md §4.6, datos de `getStudioPage()`) y Contacto `/contacto` (§4.7, `getSiteSettings()`).
+4. Capturas a 1440 y 390 px de cada una.
 
 ## Preguntas abiertas / bloqueos
 
-- Confirmar con el cliente: en celular, `/inicio` muestra la nav en la página en vez de esconderla tras "Menú" (DECISIONS.md).
-- `OFL.txt` oficial de Ortica (la primera línea de `web/public/fonts/OFL-ortica.txt` es provisional). Logo final (SVG en trazos) y fotos reales siguen pendientes.
+- El usuario revisará la ficha con su hermano (cliente); pueden venir ajustes. Por validar: encabezado de ficha en celular alineado a la izquierda, paneles sin barra de scroll, textos del cursor.
+- Confirmar con el cliente: en celular, `/inicio` muestra la nav en la página (DECISIONS.md).
+- `OFL.txt` oficial de Ortica, logo final (SVG en trazos) y fotos reales siguen pendientes.
 
 ## Contexto útil (no obvio en el código)
 
-- **Capturas de celular**: Chrome headless no baja de ~500 px de ancho; a 390 px la página se maqueta a 500 y se recorta. Cargarla en un `<iframe width="390">` desde un HTML local (`--window-size=500,844`). Para ver el menú abierto: `document.getElementById('site-menu').showPopover()`.
-- `/proyectos`, `/noticias`, `/taller` y `/contacto` aún no existen: los enlaces de la nav dan 404 (las páginas de sección se crean en 2.7, ver PLAN.md).
-- Con `build.format: 'file'`, en el build `Astro.url.pathname` trae `.html`: comparar siempre con `getPathname(Astro.url)`.
-- El popover cerrado tiene `display: none` del navegador; por eso en `SiteMenu` el `display` del celular solo se fija en `:popover-open`.
-- Para volver a ver la portada en dev: borrar `tt:splashSeenAt` en Local Storage. La píldora oscura abajo en dev es la toolbar de Astro.
+- **No apagar el servidor del usuario**: si `pnpm astro dev --background` dice "already running", es el `pnpm dev` del usuario; usarlo y no correr `astro dev stop` (lo mata con exit 143).
+- **Capturas con interacción**: script CDP sin dependencias en el scratchpad (no en el repo): lanza Chrome con `--remote-debugging-port`, usa `WebSocket` nativo de Node 24, `Emulation.setDeviceMetricsOverride` para 390 px (evita el truco del iframe) e `Input.dispatchMouseEvent` para el cursor.
+- Con `build.format: 'file'`, comparar rutas siempre con `getPathname(Astro.url)`.
+- Para volver a ver la portada en dev: borrar `tt:splashSeenAt` en Local Storage.
