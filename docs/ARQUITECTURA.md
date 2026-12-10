@@ -16,37 +16,51 @@ en el Studio            (base de datos + CDN)          (astro build)            
 
 ## 2. Mapa de carpetas: quién es responsable de qué
 
-| Ruta                     | Responsable de…                                                                                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `package.json` (raíz)    | Atajos para todo el proyecto (`pnpm dev`, `build`, `check`, `format`). Reenvían a `web/`.                                                                          |
-| `pnpm-workspace.yaml`    | Qué carpetas son paquetes (`web`, `studio`) y las reglas de seguridad al instalar dependencias.                                                                    |
-| `pnpm-lock.yaml`         | Versiones exactas instaladas. **No se edita a mano**; lo actualiza pnpm.                                                                                           |
-| `.prettierrc.json`       | Reglas de formato del código (comillas, ancho de línea…).                                                                                                          |
-| `web/astro.config.mjs`   | Configuración de Astro: dominio, salida estática, idiomas, formato de URLs.                                                                                        |
-| `web/tsconfig.json`      | Reglas de TypeScript y el atajo `@/` = `web/src/`.                                                                                                                 |
-| `web/eslint.config.js`   | Reglas que detectan errores de código (variables sin usar, imports de tipos…).                                                                                     |
-| `web/src/pages/`         | **Cada archivo es una URL.** `pages/index.astro` → `/`; `pages/en/index.astro` → `/en`; `pages/proyectos/[slug].astro` → `/proyectos/metiche-lab`.                 |
-| `web/src/layouts/`       | El "marco" que envuelve las páginas. `BaseLayout.astro` = `<html>`, `<head>`, idioma, título.                                                                      |
-| `web/src/components/`    | Piezas reutilizables (Nav, Logo, Galería…). _(Fase 2)_                                                                                                             |
-| `web/src/styles/`        | `tokens.css` (colores, tamaños, fuentes, espacios: el único lugar con valores) y `global.css` (`@font-face`, reset, tipografía base). Se cargan en `BaseLayout`.   |
-| `web/src/i18n/ui.ts`     | Textos fijos de la interfaz en ES/EN ("Proyectos", "Entrar"…).                                                                                                     |
-| `web/src/i18n/routes.ts` | Qué URL tiene cada sección en cada idioma (`/proyectos` ↔ `/en/projects`). `getPath()` arma los enlaces.                                                           |
-| `web/src/i18n/utils.ts`  | Detecta el idioma por la URL (`getLangFromUrl`) y da la función `t()` para traducir.                                                                               |
-| `web/src/config.ts`      | Interruptores globales: Índice prendido/apagado, horas de la portada.                                                                                              |
-| `web/src/content/`       | Capa de datos. `types.ts` (forma del contenido), `mock.ts` (ejemplo), `format.ts` (`localize`, `formatYears`…), `index.ts` (lo único que se importa: `@/content`). |
-| `web/public/`            | Archivos que se copian tal cual. `public/fonts/` = Ortica y Figtree en `.woff2` + sus licencias OFL.                                                               |
-| `web/dist/`              | **Resultado del build** (se genera, no se edita, git lo ignora).                                                                                                   |
-| `studio/`                | Portal admin de Sanity. _(Fase 3)_                                                                                                                                 |
-| `docs/`                  | Plan, decisiones, diseño, handoff y esta guía.                                                                                                                     |
-| `_privado/`              | Fuentes originales con licencia de escritorio. Git la ignora.                                                                                                      |
+| Ruta                     | Responsable de…                                                                                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json` (raíz)    | Atajos para todo el proyecto (`pnpm dev`, `build`, `check`, `format`). Reenvían a `web/`.                                                                                  |
+| `pnpm-workspace.yaml`    | Qué carpetas son paquetes (`web`, `studio`) y las reglas de seguridad al instalar dependencias.                                                                            |
+| `pnpm-lock.yaml`         | Versiones exactas instaladas. **No se edita a mano**; lo actualiza pnpm.                                                                                                   |
+| `.prettierrc.json`       | Reglas de formato del código (comillas, ancho de línea…).                                                                                                                  |
+| `web/astro.config.mjs`   | Configuración de Astro: dominio, salida estática, idiomas, formato de URLs.                                                                                                |
+| `web/tsconfig.json`      | Reglas de TypeScript y el atajo `@/` = `web/src/`.                                                                                                                         |
+| `web/eslint.config.js`   | Reglas que detectan errores de código (variables sin usar, imports de tipos…).                                                                                             |
+| `web/src/pages/`         | **Cada archivo es una URL.** `pages/index.astro` → `/`; `pages/en/index.astro` → `/en`; `pages/inicio.astro` → `/inicio`. Son archivos de 3 líneas que llaman a una vista. |
+| `web/src/views/`         | **Una pantalla completa por archivo** (`SplashView`, `HomeView`), compartida por la página ES y la EN. Aquí vive el contenido real de cada página.                         |
+| `web/src/layouts/`       | El "marco". `BaseLayout` = `<html>`, `<head>`, idioma y SEO (título, descripción, imagen al compartir, `hreflang`). `SiteLayout` = retícula interna: logo, nav, ES/EN.     |
+| `web/src/components/`    | Piezas reutilizables: `Logo` (placeholder en texto), `SiteNav` (4 secciones), `LanguageSwitcher` (ES / EN).                                                                |
+| `web/src/styles/`        | `tokens.css` (colores, tamaños, fuentes, espacios: el único lugar con valores) y `global.css` (`@font-face`, reset, tipografía base). Se cargan en `BaseLayout`.           |
+| `web/src/i18n/ui.ts`     | Textos fijos de la interfaz en ES/EN ("Proyectos", "Entrar"…).                                                                                                             |
+| `web/src/i18n/routes.ts` | Qué URL tiene cada sección en cada idioma (`/proyectos` ↔ `/en/projects`). `getPath()` arma los enlaces.                                                                   |
+| `web/src/i18n/utils.ts`  | `getPathname` (ruta limpia, sin `.html`), `getLangFromUrl` (idioma por la URL) y `t()` para traducir.                                                                      |
+| `web/src/config.ts`      | Interruptores globales: Índice prendido/apagado, horas de la portada.                                                                                                      |
+| `web/src/content/`       | Capa de datos. `types.ts` (forma del contenido), `mock.ts` (ejemplo), `format.ts` (`localize`, `formatYears`…), `index.ts` (lo único que se importa: `@/content`).         |
+| `web/public/`            | Archivos que se copian tal cual. `public/fonts/` = Ortica y Figtree en `.woff2` + sus licencias OFL.                                                                       |
+| `web/dist/`              | **Resultado del build** (se genera, no se edita, git lo ignora).                                                                                                           |
+| `studio/`                | Portal admin de Sanity. _(Fase 3)_                                                                                                                                         |
+| `docs/`                  | Plan, decisiones, diseño, handoff y esta guía.                                                                                                                             |
+| `_privado/`              | Fuentes originales con licencia de escritorio. Git la ignora.                                                                                                              |
 
-## 3. Cómo se arma una página (ejemplo: `/en`)
+## 3. Cómo se arma una página (ejemplo: `/en/home`)
 
-1. Astro ve `web/src/pages/en/index.astro` → esa es la URL `/en`.
-2. El bloque entre `---` (arriba) corre **solo durante el build**: importa cosas y prepara datos (`useTranslations('en')`).
-3. El HTML de abajo usa esos datos (`{t('site.tagline')}` → "Architecture Studio").
-4. Todo va dentro de `<BaseLayout>`, que pone `<html lang="en">` porque `getLangFromUrl` vio `/en` en la URL.
-5. `pnpm build` escribe el resultado en `web/dist/en.html`.
+```
+pages/en/home.astro → views/HomeView.astro → layouts/SiteLayout.astro → layouts/BaseLayout.astro
+   (la URL)             (qué hay en la página)   (logo, nav, ES/EN)          (<html>, <head>, SEO)
+```
+
+1. Astro ve `web/src/pages/en/home.astro` → esa es la URL `/en/home`. El archivo solo dice `<HomeView />`.
+2. El bloque entre `---` (arriba de cada `.astro`) corre **solo durante el build**: importa cosas y prepara datos (`getSiteSettings()`, `useTranslations('en')`).
+3. `SiteLayout` y `BaseLayout` deducen el idioma con `getLangFromUrl` (ven `/en/…`) y ponen `<html lang="en">`, los textos de la nav y el selector.
+4. Cada vista le pasa al layout `alternates` = la misma página en ES y EN (`getAlternates('home')`): con eso se arman el selector ES/EN y las etiquetas `hreflang` para Google.
+5. `pnpm build` escribe el resultado en `web/dist/en/home.html`.
+
+**Slots** (concepto de Astro): un layout deja "huecos" (`<slot />`) que rellena quien lo usa. `SiteLayout` tiene el hueco principal (el `<main>`) y uno con nombre, `slot="band"`, para el lado derecho de la banda superior (el título de la ficha en 2.6). `BaseLayout` tiene `slot="head"` para meter cosas en el `<head>`: lo usa la portada para su script.
+
+### La portada y su expiración (`views/SplashView.astro`)
+
+- Al hacer clic en "Entrar", un script guarda la hora en `localStorage` (`tt:splashSeenAt`, ver `config.ts`).
+- En la siguiente visita a `/`, un script **en línea dentro del `<head>`** (`is:inline`: Astro no lo procesa ni lo mueve) compara esa hora con `config.splash.ttlHours`. Si no ha pasado el tiempo, hace `location.replace('/inicio')` antes de pintar nada. `define:vars` le pasa al script los valores de `config.ts`.
+- Para volver a ver la portada mientras desarrollas: DevTools → **Application → Local Storage → localhost:4321** → borra `tt:splashSeenAt`.
 
 ## 3b. Flujo de datos del contenido
 
@@ -80,15 +94,18 @@ Para ver **exactamente** lo que se publicará: `pnpm build && pnpm preview` (sir
 
 ## 5. Depurar: qué revisar cuando algo falla
 
-| Síntoma                                  | Dónde mirar                                                                                                                |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Rojo en VS Code / `pnpm check` falla     | Lee el mensaje: archivo y línea. `astro check` = tipos; `eslint` = reglas de código; `prettier` = formato (`pnpm format`). |
-| La página no carga en `pnpm dev`         | La **terminal** donde corre `pnpm dev`: los errores de Astro salen ahí y también como un recuadro en el navegador.         |
-| Una URL da 404                           | ¿Existe el archivo en `web/src/pages/`? ¿La ruta está en `i18n/routes.ts`?                                                 |
-| Texto en el idioma equivocado            | `i18n/ui.ts` (¿existe la clave en ambos idiomas?) y `getLangFromUrl` en `i18n/utils.ts`.                                   |
-| Algo se ve mal                           | Navegador → clic derecho → **Inspeccionar**: qué CSS aplica y de qué componente viene.                                     |
-| Comportamiento interactivo raro (clic)   | Inspeccionar → pestaña **Console**: errores de JavaScript.                                                                 |
-| Funciona en `dev` pero no publicado      | `pnpm build && pnpm preview` para reproducir la versión de producción en local.                                            |
-| Una fuente no carga (se ve Times/Arial)  | Inspeccionar → **Network**, filtro "Font": ¿`/fonts/…woff2` da 200? Luego **Computed** → `font-family` del elemento.       |
-| "Imagen de mock no encontrada"           | El nombre en `mock.ts` no coincide con un archivo de `web/src/assets/mock/` (sin `.jpg` en el nombre que se pasa a `img`). |
-| `pnpm install` falla por "build scripts" | Es la protección de `pnpm-workspace.yaml` (`allowBuilds`): revisar qué paquete lo pide antes de permitirlo.                |
+| Síntoma                                                           | Dónde mirar                                                                                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Rojo en VS Code / `pnpm check` falla                              | Lee el mensaje: archivo y línea. `astro check` = tipos; `eslint` = reglas de código; `prettier` = formato (`pnpm format`).              |
+| La página no carga en `pnpm dev`                                  | La **terminal** donde corre `pnpm dev`: los errores de Astro salen ahí y también como un recuadro en el navegador.                      |
+| Una URL da 404                                                    | ¿Existe el archivo en `web/src/pages/`? ¿La ruta está en `i18n/routes.ts`?                                                              |
+| Texto en el idioma equivocado                                     | `i18n/ui.ts` (¿existe la clave en ambos idiomas?) y `getLangFromUrl` en `i18n/utils.ts`.                                                |
+| Bien en `dev`, mal en el build (idioma, enlace activo, canonical) | En el build `Astro.url.pathname` trae `.html` (`/en.html`). Compara siempre con `getPathname(Astro.url)`, nunca con `pathname` directo. |
+| `/` salta directo a `/inicio`                                     | Es la expiración de la portada: borra `tt:splashSeenAt` en Local Storage (ver §3).                                                      |
+| Vista previa al compartir (WhatsApp…)                             | Ver el `<head>` del HTML en `web/dist/`: `og:image`, `og:title`. La imagen sale de `getSiteSettings().seo.image`.                       |
+| Algo se ve mal                                                    | Navegador → clic derecho → **Inspeccionar**: qué CSS aplica y de qué componente viene.                                                  |
+| Comportamiento interactivo raro (clic)                            | Inspeccionar → pestaña **Console**: errores de JavaScript.                                                                              |
+| Funciona en `dev` pero no publicado                               | `pnpm build && pnpm preview` para reproducir la versión de producción en local.                                                         |
+| Una fuente no carga (se ve Times/Arial)                           | Inspeccionar → **Network**, filtro "Font": ¿`/fonts/…woff2` da 200? Luego **Computed** → `font-family` del elemento.                    |
+| "Imagen de mock no encontrada"                                    | El nombre en `mock.ts` no coincide con un archivo de `web/src/assets/mock/` (sin `.jpg` en el nombre que se pasa a `img`).              |
+| `pnpm install` falla por "build scripts"                          | Es la protección de `pnpm-workspace.yaml` (`allowBuilds`): revisar qué paquete lo pide antes de permitirlo.                             |
