@@ -1,0 +1,45 @@
+---
+/**
+ * Logotipo "Tallar Taller" (DESIGN.md §2, Logo). Placeholder en texto mientras no
+ * exista `assets/logo.svg`: al llegar, solo cambia el interior de este componente.
+ * No envuelve en enlace ni en <h1>: eso lo decide quien lo usa.
+ */
+interface Props {
+  size?: 'logo' | 'display';
+}
+
+const { size = 'logo' } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${size}`]}>
+  <!-- En una sola línea: Astro compacta el HTML y un salto de línea entre spans desaparecería. -->
+  <span class="tallar">Tallar</span> <span class="taller">Taller</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: var(--lh-tight);
+    letter-spacing: 0;
+  }
+
+  .logo--logo {
+    font-size: var(--fs-logo);
+  }
+
+  .logo--display {
+    font-size: var(--fs-display);
+  }
+
+  /* La lámina del logo combina dos familias: Avenir (aquí Figtree) + Ortica. */
+  .tallar {
+    font-family: var(--font-sans);
+    font-weight: var(--fw-sans);
+  }
+
+  .taller {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+  }
+</style>

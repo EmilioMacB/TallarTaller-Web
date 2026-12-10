@@ -21,3 +21,10 @@ export function getPath(key: RouteKey, lang: Lang, slug?: string): string {
   const base = routes[key][lang];
   return slug ? `${base}/${slug}` : base;
 }
+
+/** La misma página en cada idioma: alimenta el selector ES/EN y los `hreflang`. */
+export type Alternates = Record<Lang, string>;
+
+export function getAlternates(key: RouteKey, slug?: string): Alternates {
+  return { es: getPath(key, 'es', slug), en: getPath(key, 'en', slug) };
+}

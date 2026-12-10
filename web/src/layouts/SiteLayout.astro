@@ -1,0 +1,133 @@
+---
+/**
+ * Estructura de las páginas internas (DESIGN.md §3): logo en la banda superior,
+ * nav abajo a la izquierda, selector ES/EN abajo a la derecha y el contenido
+ * en la zona que empieza en --content-top.
+ */
+import type { ImageMetadata } from 'astro';
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
+import Logo from '@/components/Logo.astro';
+import SiteNav, { type Section } from '@/components/SiteNav.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPath, type Alternates } from '@/i18n/routes';
+import { getLangFromUrl, getPathname, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  alternates: Alternates;
+  /** Sección activa en la nav (en bold). */
+  section?: Section;
+}
+
+const { section, ...head } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const homePath = getPath('home', lang);
+---
+
+<BaseLayout {...head}>
+  <a class="skip visually-hidden" href="#main">
+    {t('a11y.skip')}
+  </a>
+  <div class="site">
+    <header class="band">
+      <a href={homePath} aria-current={getPathname(Astro.url) === homePath ? 'page' : undefined}>
+        <Logo />
+      </a>
+      <!-- Lado derecho de la banda: encabezado de la ficha (título, año, ubicación). -->
+      <slot name="band" />
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <div class="nav">
+      <SiteNav lang={lang} current={section} />
+    </div>
+
+    <div class="lang">
+      <LanguageSwitcher lang={lang} alternates={head.alternates} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Celular (provisional hasta 2.9): todo en una columna, en orden de lectura. */
+  .site {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nav-step);
+    min-height: 100dvh;
+    padding: var(--space-margin);
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--space-gutter);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* El enlace de salto aparece solo cuando recibe el foco con el teclado. */
+  .skip:focus {
+    position: fixed;
+    inset: var(--space-margin) auto auto var(--space-margin);
+    width: auto;
+    height: auto;
+    clip-path: none;
+    padding: 0.5em;
+    background: var(--color-bg);
+    z-index: 1;
+  }
+
+  /*
+   * Escritorio: | margen | nav | contenido | margen |.
+   * La fila 1 llega hasta --content-top (ahí vive la banda); la fila 2 es la zona
+   * de contenido. Nav y selector comparten la fila 2 y se pegan al margen inferior.
+   */
+  @media (min-width: 64rem) {
+    .site {
+      display: grid;
+      grid-template-columns: var(--col-nav) 1fr;
+      grid-template-rows: var(--content-top) 1fr;
+      gap: 0;
+      padding: 0 var(--space-margin) var(--space-margin);
+    }
+
+    .band {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      align-items: center;
+      block-size: var(--band-top);
+    }
+
+    main {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .nav {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: end;
+    }
+
+    .lang {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      justify-self: end;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+/** Selector "ES / EN" (DESIGN.md §6): cada enlace lleva a la misma página en el otro idioma. */
+import type { Alternates } from '@/i18n/routes';
+import { languages, type Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<nav class="lang" aria-label={t('lang.label')}>
+  <ul>
+    {codes.map((code) => (
+      <li>
+        <a
+          href={alternates[code]}
+          hreflang={code}
+          lang={code}
+          aria-current={code === lang ? 'page' : undefined}
+        >
+          {languages[code]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-sublist);
+    line-height: var(--nav-step);
+  }
+
+  /* La barra es decorativa: con CSS no la leen los lectores de pantalla como texto. */
+  li + li::before {
+    content: '\00a0/\00a0' / '';
+  }
+
+  [aria-current='page'] {
+    font-weight: var(--fw-serif-active);
+  }
+</style>

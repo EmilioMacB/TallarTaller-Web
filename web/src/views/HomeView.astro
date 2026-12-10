@@ -1,0 +1,12 @@
+---
+/** Inicio (DESIGN.md §4.2): logo y nav; el centro queda en blanco a propósito. */
+import { getSiteSettings } from '@/content';
+import { getAlternates } from '@/i18n/routes';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const settings = await getSiteSettings();
+---
+
+<SiteLayout alternates={getAlternates('home')}>
+  <h1 class="visually-hidden">{settings.seo.title}</h1>
+</SiteLayout>

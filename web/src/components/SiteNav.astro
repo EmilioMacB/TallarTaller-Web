@@ -1,0 +1,51 @@
+---
+/**
+ * Navegación principal, estado cerrado (DESIGN.md §4.2): las cuatro secciones
+ * abajo a la izquierda. El acordeón con listas (§4.3) llega en la subfase 2.5.
+ */
+import { getPath } from '@/i18n/routes';
+import type { Lang } from '@/i18n/ui';
+import { getPathname, useTranslations } from '@/i18n/utils';
+
+export type Section = 'projects' | 'news' | 'studio' | 'contact';
+
+interface Props {
+  lang: Lang;
+  current?: Section | undefined;
+}
+
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const sections: Section[] = ['projects', 'news', 'studio', 'contact'];
+const pathname = getPathname(Astro.url);
+---
+
+<nav class="site-nav" aria-label={t('nav.label')}>
+  <ul>
+    {sections.map((section) => {
+      const href = getPath(section, lang);
+      // "page" si es justo esta página; "true" si estamos dentro de la sección (p. ej. una ficha).
+      const state = pathname === href ? 'page' : 'true';
+      return (
+        <li>
+          <a href={href} aria-current={section === current ? state : undefined}>
+            {t(`nav.${section}`)}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-nav);
+    line-height: var(--nav-step);
+  }
+
+  [aria-current] {
+    font-weight: var(--fw-serif-active);
+  }
+</style>

@@ -36,11 +36,13 @@
   --space-paragraph: 1lh; /* "una línea en blanco" entre párrafos */
   --nav-step: 1.625rem; /* paso entre líneas de la nav (≈ 26 px) */
 
-  /* Retícula de escritorio (proporciones de la maqueta, DESIGN.md §3) */
-  --col-nav: 11.7%;
-  --col-gutter: 2.5%;
+  /* Retícula de escritorio (proporciones de la maqueta, DESIGN.md §3).
+     En vw como --space-margin: un % se calcularía sobre el ancho sin márgenes. */
+  --col-nav: 11.7vw;
+  --col-gutter: 2.5vw;
   --band-top: 6.25rem; /* banda superior ≈ 100 px */
   --content-top: 27dvh; /* inicio de la zona de contenido */
+  --splash-gap: 5rem; /* portada: del título a "Entrar" */
 
   /* Movimiento */
   --duration-fade: 200ms;
@@ -57,6 +59,7 @@
 
     --space-margin: 2.6vw;
     --space-gutter: 2.5vw;
+    --splash-gap: 8.125rem; /* ≈ 130 px */
   }
 }
 

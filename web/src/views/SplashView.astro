@@ -1,0 +1,116 @@
+---
+/**
+ * Portada (DESIGN.md §4.1). Se muestra en la primera visita y después solo cuando
+ * pasaron `config.splash.ttlHours` desde el último "Entrar"; si no, redirige a Inicio.
+ */
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
+import Logo from '@/components/Logo.astro';
+import { config } from '@/config';
+import { getSiteSettings, localize } from '@/content';
+import { getAlternates, getPath } from '@/i18n/routes';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const settings = await getSiteSettings();
+const homePath = getPath('home', lang);
+const { storageKey } = config.splash;
+const ttlMs = config.splash.ttlHours * 60 * 60 * 1000;
+---
+
+<BaseLayout alternates={getAlternates('splash')}>
+  <Fragment slot="head">
+    {/* En línea y en el <head>: decide antes de pintar, así no se ve la portada un instante. */}
+    <script is:inline define:vars={{ storageKey, ttlMs, homePath }}>
+      try {
+        const seenAt = Number(localStorage.getItem(storageKey));
+        if (seenAt && Date.now() - seenAt < ttlMs) location.replace(homePath);
+      } catch {
+        // Sin localStorage (p. ej. bloqueado): se muestra la portada.
+      }
+    </script>
+  </Fragment>
+
+  <div class="splash">
+    <main class="center">
+      <h1>
+        <Logo size="display" />
+      </h1>
+      <a class="enter" href={homePath} data-splash-enter>
+        {t('splash.enter')}
+      </a>
+    </main>
+
+    <footer class="foot">
+      <p>{localize(settings.tagline, lang)}</p>
+      <div class="foot-end">
+        <p>{localize(settings.location, lang)}</p>
+        <LanguageSwitcher lang={lang} alternates={getAlternates('splash')} />
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  import { config } from '@/config';
+
+  // "Entrar" cuenta como haber visto la portada; abrir una página interna directo, no.
+  document.querySelector('[data-splash-enter]')?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(config.splash.storageKey, String(Date.now()));
+    } catch {
+      // Sin localStorage la portada simplemente vuelve a salir.
+    }
+  });
+</script>
+
+<style>
+  .splash {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100dvh;
+    padding: var(--space-margin);
+  }
+
+  .center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--splash-gap);
+    text-align: center;
+  }
+
+  h1 {
+    font-weight: inherit;
+  }
+
+  .enter {
+    font-size: var(--fs-meta);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-gutter);
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    font-size: var(--fs-nav);
+    line-height: var(--nav-step);
+  }
+
+  .foot-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-gutter);
+  }
+</style>
