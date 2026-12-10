@@ -15,6 +15,7 @@
   --fw-serif: 300;
   --fw-serif-active: 700;
   --fw-sans: 330;
+  --fw-sans-active: 500; /* el máximo del subset de Figtree (300–500) */
 
   /* Escala tipográfica (celular) */
   --fs-display: 2rem;

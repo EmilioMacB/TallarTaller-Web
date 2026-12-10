@@ -8,7 +8,8 @@ export const routes = {
   splash: { es: '/', en: '/en' },
   home: { es: '/inicio', en: '/en/home' },
   projects: { es: '/proyectos', en: '/en/projects' },
-  projectIndex: { es: '/proyectos/indice', en: '/en/projects/index' },
+  // EN no es /en/projects/index: Cloudflare Pages lo serviría como /en/projects/.
+  projectIndex: { es: '/proyectos/indice', en: '/en/projects/list' },
   news: { es: '/noticias', en: '/en/news' },
   studio: { es: '/taller', en: '/en/studio' },
   contact: { es: '/contacto', en: '/en/contact' },

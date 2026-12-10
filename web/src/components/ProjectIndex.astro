@@ -1,0 +1,108 @@
+---
+/**
+ * Índice de proyectos (DESIGN.md §4.4b): tabla tipográfica sin líneas en la columna
+ * derecha; la central queda libre para la miniatura de la fila bajo el cursor
+ * (ProjectIndexRow.astro). Propuesta desechable: ver `features.projectIndex`.
+ */
+import ProjectIndexRow from '@/components/ProjectIndexRow.astro';
+import type { Project } from '@/content';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Ya ordenados por número (getProjects). */
+  projects: Project[];
+  /** id del título de la página, que nombra la tabla para los lectores de pantalla. */
+  labelledBy: string;
+}
+
+const { lang, projects, labelledBy } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="project-index">
+  <table aria-labelledby={labelledBy}>
+    <thead>
+      <tr>
+        <th scope="col" class="number">
+          {t('index.number')}
+        </th>
+        <th scope="col" class="name">
+          {t('index.project')}
+        </th>
+        <th scope="col" class="years">
+          {t('index.years')}
+        </th>
+        <th scope="col" class="location wide">
+          {t('index.location')}
+        </th>
+        <th scope="col" class="type wide">
+          {t('index.type')}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {projects.map((project) => (
+        <ProjectIndexRow project={project} lang={lang} />
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /*
+   * `table-layout: fixed`: los anchos salen de estos encabezados y no del contenido,
+   * así una fila en negrita (más ancha) no mueve las columnas.
+   */
+  table {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--fs-meta);
+  }
+
+  th {
+    padding-block-end: 0.75em;
+    font-family: var(--font-serif);
+    font-weight: var(--fw-serif);
+    text-align: start;
+  }
+
+  .number {
+    inline-size: 3.25em;
+  }
+
+  .years {
+    inline-size: 6.5em;
+  }
+
+  .type {
+    inline-size: 8.5em;
+  }
+
+  /* Celular: solo Nº, nombre y año; ubicación y tipo no caben sin partir los nombres. */
+  .wide {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .project-index {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gutter);
+    }
+
+    table {
+      grid-column: 2;
+    }
+
+    .wide {
+      display: table-cell;
+    }
+
+    .location {
+      inline-size: 11em;
+    }
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+/**
+ * Una fila del Índice. Toda la fila es clic (el enlace del nombre se estira sobre ella)
+ * y, en escritorio, al pasar el cursor o con el foco muestra la portada del proyecto
+ * en la columna central. Sin JS: la miniatura vive en la fila y CSS la enciende.
+ */
+import { Image } from 'astro:assets';
+import { formatProjectNumber, formatYears, localize, type Project } from '@/content';
+import { getPath } from '@/i18n/routes';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+---
+
+<tr>
+  <td>{formatProjectNumber(project.number)}</td>
+  <th scope="row">
+    <a href={getPath('projects', lang, project.slug)}>{project.name}</a>
+    {/* Decorativa: el nombre ya dice a dónde lleva el enlace. `display: none` hasta el
+        hover, y como es lazy, el navegador no la descarga hasta entonces (ni en celular). */}
+    <Image
+      class="thumb"
+      src={project.cover.image}
+      alt=""
+      widths={[480, 800, 1200]}
+      sizes="40vw"
+      loading="lazy"
+    />
+  </th>
+  <td>{formatYears(project.years)}</td>
+  <td class="wide">{localize(project.location, lang)}</td>
+  <td class="wide">{project.type ? localize(project.type, lang) : ''}</td>
+</tr>
+
+<style>
+  /* `position: relative` hace de la fila la caja del enlace estirado (a::after). */
+  tr {
+    position: relative;
+  }
+
+  th,
+  td {
+    padding-block: 0.25em;
+    padding-inline-end: 1em;
+    font-weight: inherit;
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  td:last-child {
+    padding-inline-end: 0;
+  }
+
+  /* El nombre puede ir en dos líneas (celular): mejor que perderlo en "…". */
+  th {
+    white-space: normal;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* El contorno de foco va en toda la fila: en la celda lo recortaría el `overflow`. */
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible::after {
+    outline: 1px solid var(--color-text);
+  }
+
+  tr:has(a:focus-visible) {
+    font-weight: var(--fw-sans-active);
+  }
+
+  .thumb {
+    display: none;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .wide {
+      display: table-cell;
+    }
+
+    /*
+     * La miniatura ocupa la columna central de la retícula (DESIGN.md §3), fija mientras
+     * la página hace scroll. Los % de un elemento fijo se miden sobre la ventana.
+     */
+    .thumb {
+      position: fixed;
+      inset-block-start: var(--content-top);
+      inset-inline-start: calc(var(--space-margin) + var(--col-nav));
+      inline-size: calc((100% - 2 * var(--space-margin) - var(--col-nav) - var(--col-gutter)) / 2);
+      block-size: calc(100dvh - var(--content-top) - var(--space-margin));
+      object-fit: contain;
+      object-position: center top;
+      pointer-events: none;
+    }
+
+    tr:has(a:focus-visible) .thumb {
+      display: block;
+    }
+  }
+
+  @media (min-width: 64rem) and (hover: hover) {
+    tr:hover {
+      font-weight: var(--fw-sans-active);
+    }
+
+    tr:hover .thumb {
+      display: block;
+    }
+  }
+</style>

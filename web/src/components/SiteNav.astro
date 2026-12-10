@@ -21,7 +21,7 @@ interface Props {
 interface Item {
   href: string;
   label: string;
-  /** Las fichas llevan el prefijo "+ "; "Índice", no. */
+  /** Las fichas llevan el prefijo "+ "; "Índice", no (y lleva una línea de aire debajo). */
   plus: boolean;
 }
 
@@ -33,10 +33,18 @@ const pathname = getPathname(Astro.url);
 /** Lista que despliega una sección; solo Proyectos y Noticias tienen. */
 async function getItems(section: Section): Promise<Item[] | undefined> {
   if (section === 'projects') {
+    const all = await getProjects();
+    // El conteo dice que ahí están todos juntos: invita al clic sin íconos ni color.
     const index: Item[] = config.features.projectIndex
-      ? [{ href: getPath('projectIndex', lang), label: t('nav.index'), plus: false }]
+      ? [
+          {
+            href: getPath('projectIndex', lang),
+            label: `${t('nav.index')} (${all.length})`,
+            plus: false,
+          },
+        ]
       : [];
-    const projects = (await getProjects()).map((project) => ({
+    const projects = all.map((project) => ({
       href: getPath('projects', lang, project.slug),
       label: `${formatProjectNumber(project.number)} / ${project.name}`,
       plus: true,
@@ -83,7 +91,7 @@ const bottomStart = openIndex + 1;
               style={`view-transition-name: nav-list-${section}`}
             >
               {items.map((item) => (
-                <li>
+                <li class:list={{ lead: !item.plus }}>
                   <a
                     class:list={{ plus: item.plus }}
                     href={item.href}
@@ -206,5 +214,22 @@ const bottomStart = openIndex + 1;
 
   [aria-current] {
     font-weight: var(--fw-serif-active);
+  }
+
+  /* "Índice": una línea en blanco lo separa de las fichas, como opción aparte. */
+  .lead {
+    padding-block-end: 1lh;
+  }
+
+  /*
+   * Al pasar el cursor, subrayado fino: dice "esto es un enlace" sin competir con la
+   * negrita, que en el sitio significa "estás aquí". Solo con mouse o trackpad.
+   */
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
   }
 </style>

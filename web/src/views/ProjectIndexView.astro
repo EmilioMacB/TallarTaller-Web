@@ -1,0 +1,20 @@
+---
+/** Índice de proyectos (DESIGN.md §4.4b), compartido por /proyectos/indice y /en/projects/list. */
+import ProjectIndex from '@/components/ProjectIndex.astro';
+import { getProjects } from '@/content';
+import { getAlternates } from '@/i18n/routes';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const title = t('nav.index');
+const projects = await getProjects();
+---
+
+<SiteLayout title={title} alternates={getAlternates('projectIndex')} section="projects">
+  <h1 id="project-index-title" class="visually-hidden">
+    {title}
+  </h1>
+  <ProjectIndex lang={lang} projects={projects} labelledBy="project-index-title" />
+</SiteLayout>

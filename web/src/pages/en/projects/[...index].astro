@@ -1,0 +1,14 @@
+---
+/** /en/projects/list: ver la versión en español (pages/proyectos/[...index].astro). */
+import type { GetStaticPaths } from 'astro';
+import { config } from '@/config';
+import { routes } from '@/i18n/routes';
+import ProjectIndexView from '@/views/ProjectIndexView.astro';
+
+export const getStaticPaths = (() => {
+  const index = routes.projectIndex.en.split('/').at(-1);
+  return config.features.projectIndex && index ? [{ params: { index } }] : [];
+}) satisfies GetStaticPaths;
+---
+
+<ProjectIndexView />

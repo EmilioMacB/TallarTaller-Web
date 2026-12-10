@@ -26,6 +26,11 @@ export const ui = {
     'entry.showDrawings': 'Ver planos',
     'entry.showText': 'Ver texto',
     'contact.instagram': 'ig:',
+    'index.number': 'Nº',
+    'index.project': 'Proyecto',
+    'index.years': 'Año',
+    'index.location': 'Ubicación',
+    'index.type': 'Tipo',
   },
   en: {
     'splash.enter': 'Enter',
@@ -46,6 +51,11 @@ export const ui = {
     'entry.showDrawings': 'View drawings',
     'entry.showText': 'View text',
     'contact.instagram': 'ig:',
+    'index.number': 'No.',
+    'index.project': 'Project',
+    'index.years': 'Year',
+    'index.location': 'Location',
+    'index.type': 'Type',
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

@@ -1,0 +1,18 @@
+---
+/**
+ * Índice de proyectos (/proyectos/indice), propuesta desechable (DESIGN.md §4.4b).
+ * Es una ruta con parámetro solo para poder NO generarla: con `features.projectIndex`
+ * apagado, getStaticPaths no devuelve nada y la página no existe en el build.
+ */
+import type { GetStaticPaths } from 'astro';
+import { config } from '@/config';
+import { routes } from '@/i18n/routes';
+import ProjectIndexView from '@/views/ProjectIndexView.astro';
+
+export const getStaticPaths = (() => {
+  const index = routes.projectIndex.es.split('/').at(-1);
+  return config.features.projectIndex && index ? [{ params: { index } }] : [];
+}) satisfies GetStaticPaths;
+---
+
+<ProjectIndexView />
