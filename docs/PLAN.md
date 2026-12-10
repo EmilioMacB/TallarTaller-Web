@@ -1,6 +1,6 @@
 # PLAN.md — Hoja de ruta
 
-Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.7b).**
+Estado: `[x]` hecho · `[ ]` pendiente · `[~]` en curso. **Fase actual: 2 (Fase 1 terminada; siguiente: 2.8).**
 Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va a "Pendientes sueltos".
 
 ---
@@ -46,7 +46,8 @@ Regla: una fase (o subfase) por conversación. Lo que surja fuera de la fase va 
   - Animación entre páginas con View Transitions nativas (`@view-transition { navigation: auto }` + `view-transition-name` por sección; sin dependencias ni router de Astro). Las secciones se deslizan a su lugar y la lista aparece; sin animación en navegadores sin soporte y con `prefers-reduced-motion`.
   - Solo la lista abierta hace scroll (sin barra visible); las secciones de abajo se quedan fijas. JS mínimo para llevar a la vista el elemento activo si está abajo.
   - Para probar: proyectos de ejemplo extra en `mock.ts` (solo mock). **Los números se quedan como los del taller** (016, 018…): no son consecutivos a propósito (decisión del usuario, 2026-12-09).
-- [ ] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
+- [x] 2.7b Índice como propuesta desechable detrás de `features.projectIndex` (DESIGN.md §4.4b)
+  - `/proyectos/indice` · `/en/projects/list`; tabla en la columna derecha, miniatura en la central (CSS, sin JS). **Falta:** presentarlo al cliente (aceptar o borrar; ARQUITECTURA.md §3f lista los archivos).
 - [ ] 2.8 Rutas EN + selector de idioma + textos de interfaz en `i18n/`
 - [ ] 2.9 Celular (DESIGN.md §5)
 - [ ] 2.10 Revisión contra la maqueta con el cliente; ajustar tokens

@@ -74,6 +74,8 @@ Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del conten
   - Noticias abierto: `Proyectos` (regular) → `Noticias` (bold) → `+ XIV Bienal Arq. Jal` … ; abajo: Taller, Contacto.
 - **Sección sin lista** (Taller, Contacto): las cuatro se quedan abajo y la activa va en **bold**.
 - Lista: tamaño sublist, prefijo `+ `, formato de proyecto `+ 018 / Metiche Lab.` (número de 3 dígitos). El elemento activo va en **bold**. Paso entre elementos ≈ 24–28 px.
+- "Índice" (si está activo) muestra el conteo, `Índice (24)`, y lleva una línea en blanco antes de las fichas: así se lee como opción y no como subtítulo.
+- Al pasar el cursor (solo mouse/trackpad), los enlaces de la nav se subrayan con una línea fina. La negrita queda reservada para "estás aquí".
 - Implementación: enlaces normales (no requieren JS). Flex en columna con un separador `flex: 1` después de la lista abierta.
 - Lista larga: solo la lista abierta hace scroll (sin barra visible); las secciones de arriba y de abajo se quedan fijas. El elemento activo siempre queda a la vista.
 - Animación entre páginas (View Transitions): las secciones se deslizan a su lugar nuevo y la lista aparece con un fundido; sin animación con movimiento reducido o en navegadores sin soporte.
@@ -93,14 +95,14 @@ Una sola columna izquierda con dos zonas: **arriba** (desde el inicio del conten
 - Créditos al final, alineados a la derecha: etiqueta en _itálica_ (`Equipo:`, `Construcción:`, `Fotografías:`) y el valor debajo.
 - Planos: fondo blanco (así lo piden los criterios de exportación), pie pequeño abajo a la izquierda.
 
-### 4.4b Índice `/proyectos/indice` — propuesta desechable
+### 4.4b Índice `/proyectos/indice` (EN `/en/projects/list`) — propuesta desechable
 
 No está definido en la maqueta; se construye como **propuesta para presentar al cliente** y debe poder quitarse sin tocar nada más.
 
-- **Diseño**: tabla tipográfica a todo el ancho de las columnas central y derecha, sin líneas ni cajas. Columnas: `Nº` · `Proyecto` · `Año` · `Ubicación` · `Tipo`, en sans (meta), encabezados en Ortica. Filas ordenadas por número.
-- **Al pasar el cursor** por una fila: la fila va en bold y aparece la miniatura de portada del proyecto, fija en la columna central. En celular no hay miniatura, solo la lista.
+- **Diseño**: tabla tipográfica en la columna derecha (la central queda para la miniatura; ver DECISIONS.md), sin líneas ni cajas. Columnas: `Nº` · `Proyecto` · `Año` · `Ubicación` · `Tipo`, en sans (meta), encabezados en Ortica. Filas ordenadas por número.
+- **Al pasar el cursor** por una fila: la fila va en bold (sans 500, el máximo del subset) y aparece la miniatura de portada del proyecto, fija en la columna central. En celular no hay miniatura, solo la lista, con Nº, Proyecto y Año.
 - Cada fila enlaza a la ficha.
-- **Desechable**: vive solo en `components/ProjectIndex*.astro` y en `pages/proyectos/indice.astro` (+ la ruta EN), y se activa con un solo interruptor (`features.projectIndex` en `web/src/config.ts`; en Sanity, un switch en Ajustes). Apagado = el enlace "Índice" desaparece del menú y la ruta no se genera. Si el cliente lo rechaza, se borran esos archivos y el interruptor.
+- **Desechable**: vive solo en `components/ProjectIndex*.astro`, `views/ProjectIndexView.astro` y `pages/proyectos/[...index].astro` (+ `pages/en/projects/[...index].astro`), y se activa con un solo interruptor (`features.projectIndex` en `web/src/config.ts`; en Sanity, un switch en Ajustes). Apagado = el enlace "Índice" desaparece del menú y la ruta no se genera. Si el cliente lo rechaza, se borran esos archivos y el interruptor.
 - Requiere en el modelo el campo `type` (L<string>, ej. "Rehabilitación", "Vivienda"), que es opcional.
 
 ### 4.5 Noticias `/noticias`, `/noticias/[slug]` (págs. 6–7)
